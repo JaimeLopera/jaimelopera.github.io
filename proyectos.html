@@ -84,12 +84,16 @@
         <section class="section-container proyectos-cabecera">
             <div class="proyectos-intro">
                 <h1>Proyectos</h1>
-                <p>Tres proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.</p>
+                <p>Cuatro proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.</p>
             </div>
             <nav class="proyectos-indice" aria-label="Índice de proyectos">
                 <a href="#caso-dashboard">
                     <span class="indice-nombre">Dashboard personal</span>
                     <span class="indice-dato">Proyecto propio</span>
+                </a>
+                <a href="#caso-restaurante">
+                    <span class="indice-nombre">Web de un restaurante</span>
+                    <span class="indice-dato">Trabajo de clase</span>
                 </a>
                 <a href="#caso-microsite">
                     <span class="indice-nombre">Portfolio de un artista</span>
@@ -123,7 +127,28 @@
                 </div>
             </article>
 
-            <article class="project-card proyecto proyecto-invertido" data-category="clase" id="caso-microsite">
+            <article class="project-card proyecto proyecto-invertido" data-category="clase" id="caso-restaurante">
+                <div class="proyecto-visual" data-abre="dialogo-restaurante">
+                    <div class="project-img">
+                        <img src="resources/restaurante-hotaru.webp" alt="Captura de la portada de la web del restaurante Hotaru" loading="lazy" class="caso-miniatura" width="1440" height="864">
+                    </div>
+                </div>
+                <div class="proyecto-texto">
+                    <span class="project-type tipo-clase">Trabajo de clase</span>
+                    <h2>Web de un restaurante</h2>
+                    <p class="proyecto-resumen">Práctica de Diseño de Interfaces Web: la web de Hotaru, un restaurante japonés de lujo inventado. Diseñé el mockup en Figma y después lo maqueté página a página.</p>
+                    <dl class="proyecto-datos">
+                        <div><dt>Tecnologías</dt><dd>HTML, CSS y Figma</dd></div>
+                        <div><dt>Páginas</dt><dd>Home, Team, Menu y Contact</dd></div>
+                    </dl>
+                    <div class="project-links">
+                        <button type="button" class="btn-primary abrir-caso" data-dialogo="dialogo-restaurante">Ver caso de estudio</button>
+                        <a href="https://jaimelopera.github.io/website-restaurant/web/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visitar la web ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card proyecto" data-category="clase" id="caso-microsite">
                 <div class="proyecto-visual" data-abre="dialogo-microsite">
                     <div class="project-img">
                         <img src="resources/microsite-badbunny.webp" alt="Captura del microsite de Bad Bunny" loading="lazy" class="caso-miniatura" width="1000" height="625">
@@ -144,7 +169,7 @@
                 </div>
             </article>
 
-            <article class="project-card proyecto" data-category="propio" id="caso-devnotes">
+            <article class="project-card proyecto proyecto-invertido" data-category="propio" id="caso-devnotes">
                 <a class="proyecto-visual" href="https://github.com/JaimeLopera/DevNotes" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                     <div class="project-img notas-miniatura">
                         <div class="notas-arbol">
@@ -248,6 +273,67 @@
         </div>
     </dialog>
 
+    <dialog class="caso" id="dialogo-restaurante" aria-labelledby="caso-titulo-restaurante">
+        <div class="caso-contenido">
+            <button type="button" class="caso-cerrar" aria-label="Cerrar">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+
+            <div class="caso-portada">
+                <img src="resources/restaurante-hotaru.webp" alt="Portada de la web de Hotaru con la barra del restaurante y el río al fondo" width="1440" height="864">
+            </div>
+
+            <div class="caso-cuerpo">
+                <span class="project-type tipo-clase">Trabajo de clase</span>
+                <h2 id="caso-titulo-restaurante">Web de un restaurante</h2>
+                <p class="caso-intro">Práctica de Diseño de Interfaces Web en 2º de DAW: la web de un restaurante de lujo. Me inventé Hotaru, un omakase de diez plazas junto a un río en Seki (Japón).</p>
+
+                <div class="caso-columnas">
+                    <div>
+                        <h3>Qué pedían</h3>
+                        <ul>
+                            <li>Cuatro páginas: Home, Team, Menu y Contact.</li>
+                            <li>Un mockup antes de programar y la web en inglés.</li>
+                            <li>Que se viera como un restaurante de lujo de verdad y funcionara en móvil.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Con qué</h3>
+                        <ul>
+                            <li><strong>Figma</strong> para el diseño de todas las páginas.</li>
+                            <li><strong>HTML y CSS</strong> para la web, sin JavaScript.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Cómo lo resolví</h3>
+                <ul class="caso-decisiones">
+                    <li>Primero diseñé todo en Figma: la paleta, las fuentes y cada página. Luego lo pasé a código.</li>
+                    <li>Los colores y las fuentes van en variables CSS, así cambio un tono en un sitio y se aplica en toda la web.</li>
+                    <li>Escribí el CSS con anidación nativa, para que cada bloque se lea igual que el HTML.</li>
+                    <li>Los tamaños se adaptan con clamp() y luego ajusto con media queries para tablet y móvil.</li>
+                    <li>Si el usuario tiene activado reducir el movimiento, la web quita las animaciones.</li>
+                </ul>
+
+                <div class="caso-galeria caso-galeria-2">
+                    <figure>
+                        <img src="resources/restaurante-team.webp" alt="Página del equipo con la foto y la historia del jefe de cocina" loading="lazy" width="1200" height="720">
+                        <figcaption>Página del equipo</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="resources/restaurante-contact.webp" alt="Página de contacto con el formulario de reserva" loading="lazy" width="1200" height="720">
+                        <figcaption>Formulario de reserva</figcaption>
+                    </figure>
+                </div>
+
+                <div class="caso-enlaces">
+                    <a href="https://jaimelopera.github.io/website-restaurant/web/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visitar la web ↗</a>
+                    <a href="https://github.com/JaimeLopera/website-restaurant" target="_blank" rel="noopener noreferrer" class="btn-secondary">Ver el código en GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
     <dialog class="caso" id="dialogo-microsite" aria-labelledby="caso-titulo-microsite">
         <div class="caso-contenido">
             <button type="button" class="caso-cerrar" aria-label="Cerrar">
@@ -338,6 +424,6 @@
     </footer>
 
     <script src="js/main.js?v=20261111j"></script>
-    <script src="js/idiomas.js?v=20261111j"></script>
+    <script src="js/idiomas.js?v=20261202a"></script>
 </body>
 </html>

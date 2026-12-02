@@ -13,7 +13,32 @@ const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
     /* ---------- Proyectos (rediseño) ---------- */
-    "Tres proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.": "Three projects built from start to finish. For each one I explain what problem it solves and how I built it.",
+    "Cuatro proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.": "Four projects built from start to finish. For each one I explain what problem it solves and how I built it.",
+    "Web de un restaurante": "Restaurant website",
+    "Práctica de Diseño de Interfaces Web: la web de Hotaru, un restaurante japonés de lujo inventado. Diseñé el mockup en Figma y después lo maqueté página a página.":
+        "A Web Interface Design assignment: the website for Hotaru, a made-up luxury Japanese restaurant. I designed the mockup in Figma and then built it page by page.",
+    "Páginas": "Pages",
+    "Home, Team, Menu y Contact": "Home, Team, Menu and Contact",
+    "Práctica de Diseño de Interfaces Web en 2º de DAW: la web de un restaurante de lujo. Me inventé Hotaru, un omakase de diez plazas junto a un río en Seki (Japón).":
+        "A Web Interface Design assignment in my 2nd year of DAW: a website for a luxury restaurant. I made up Hotaru, a ten-seat omakase by a river in Seki, Japan.",
+    "Cuatro páginas: Home, Team, Menu y Contact.": "Four pages: Home, Team, Menu and Contact.",
+    "Un mockup antes de programar y la web en inglés.": "A mockup before coding, and the site in English.",
+    "Que se viera como un restaurante de lujo de verdad y funcionara en móvil.": "It had to look like a real luxury restaurant and work on mobile.",
+    "Con qué": "Tools",
+    "HTML y CSS": "HTML and CSS",
+    "para el diseño de todas las páginas.": "for the design of every page.",
+    "para la web, sin JavaScript.": "for the site, with no JavaScript.",
+    "Primero diseñé todo en Figma: la paleta, las fuentes y cada página. Luego lo pasé a código.": "I designed everything in Figma first: the palette, the fonts and every page. Then I turned it into code.",
+    "Los colores y las fuentes van en variables CSS, así cambio un tono en un sitio y se aplica en toda la web.": "Colours and fonts live in CSS variables, so I change a shade in one place and it applies across the whole site.",
+    "Escribí el CSS con anidación nativa, para que cada bloque se lea igual que el HTML.": "I wrote the CSS with native nesting, so each block reads just like the HTML.",
+    "Los tamaños se adaptan con clamp() y luego ajusto con media queries para tablet y móvil.": "Sizes scale with clamp(), and then I fine-tune with media queries for tablet and mobile.",
+    "Si el usuario tiene activado reducir el movimiento, la web quita las animaciones.": "If the user has reduced motion turned on, the site removes the animations.",
+    "Página del equipo": "Team page",
+    "Formulario de reserva": "Booking form",
+    "Captura de la portada de la web del restaurante Hotaru": "Screenshot of the Hotaru restaurant homepage",
+    "Portada de la web de Hotaru con la barra del restaurante y el río al fondo": "Hotaru homepage with the restaurant counter and the river behind it",
+    "Página del equipo con la foto y la historia del jefe de cocina": "Team page with the head chef's photo and story",
+    "Página de contacto con el formulario de reserva": "Contact page with the booking form",
     "Índice de proyectos": "Project index",
     "Lista de proyectos": "Project list",
     "Tecnologías": "Tech",
