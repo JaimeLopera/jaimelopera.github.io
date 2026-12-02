@@ -47,7 +47,7 @@ const traducciones = {
     "Que has aceptado esta política": "That you have accepted this policy",
     "Te pido solo lo necesario para poder contestarte. No escribas en el mensaje datos sensibles, como datos de salud o ideología.": "I only ask for what I need to reply. Please don't include sensitive data, such as health information or beliefs, in your message.",
     "Para qué los uso": "What I use it for",
-    "Para leer tu mensaje, contestarte y, si me escribes por unas prácticas o un trabajo, mantener esa conversación.": "To read your message, reply and, if you write about an internship or a job, keep that conversation going.",
+    "Para leer tu mensaje, contestarte y, si me escribes por un trabajo o un proyecto, mantener esa conversación.": "To read your message, reply and, if you write about a job or a project, keep that conversation going.",
     "No los uso para enviarte publicidad, no creo perfiles y no tomo decisiones automatizadas con ellos.": "I don't use it to send you advertising, I don't build profiles and I don't make automated decisions with it.",
     "Base legal": "Legal basis",
     "Tu consentimiento (artículo 6.1.a del RGPD), que das al marcar la casilla y enviar el formulario.": "Your consent (Article 6(1)(a) GDPR), which you give by ticking the box and sending the form.",
@@ -115,11 +115,11 @@ const traducciones = {
     "Diseño y programo webs": "I design and build websites",
     "de la idea a producción.": "from idea to production.",
     "Estudio 2º de": "I'm in my 2nd year of",
-    "en Granada. Diseño en Figma, programo con HTML, CSS, JavaScript y PHP, y publico lo que hago. Busco unas prácticas en un equipo donde aportar desde el primer día.": "in Granada. I design in Figma, code with HTML, CSS, JavaScript and PHP, and ship what I build. I'm looking for an internship in a team where I can contribute from day one.",
+    "en Granada. Diseño en Figma, programo con HTML, CSS, JavaScript y PHP, y publico lo que hago.": "in Granada. I design in Figma, code with HTML, CSS, JavaScript and PHP, and ship what I build.",
     "Full-stack": "Full-stack",
     "Front, back y base de datos": "Front end, back end and database",
     "Inglés, ciclo bilingüe": "English, bilingual programme",
-    "Disponible para prácticas": "Available for an internship",
+    "Donde vivo y estudio": "Where I live and study",
     "Para reclutadores": "For recruiters",
     "Yo, en 30 segundos": "Me, in 30 seconds",
     "Qué hago": "What I do",
@@ -133,7 +133,7 @@ const traducciones = {
     "Apuntes públicos": "Public notes",
     "notas técnicas de HTML, CSS, JavaScript, PHP, Python y SQL en GitHub.": "technical notes on HTML, CSS, JavaScript, PHP, Python and SQL on GitHub.",
     "Disponible": "Available",
-    "Busco prácticas en desarrollo web.": "I'm looking for a web development internship.",
+    "Abierto a proyectos y colaboraciones.": "Open to projects and collaborations.",
     "Escríbeme →": "Get in touch →",
     "Lo que aporto": "What I bring",
     "Por qué contar conmigo": "Why work with me",
@@ -157,7 +157,7 @@ const traducciones = {
     "Git y despliegue en GitHub Pages o Vercel.": "Git and deployment to GitHub Pages or Vercel.",
     "Documentación": "Documentation",
     "Un README claro y mis notas al día.": "A clear README and my notes up to date.",
-    "Jaime Lopera, estudiante de 2º de DAW en Granada. Diseño y programo webs de la idea a producción. Buscando prácticas en desarrollo web.": "Jaime Lopera, 2nd-year DAW student in Granada. I design and build websites from idea to production. Looking for a web development internship.",
+    "Jaime Lopera, estudiante de 2º de DAW en Granada. Diseño y programo webs de la idea a producción.": "Jaime Lopera, 2nd-year DAW student in Granada. I design and build websites from idea to production.",
     "Proyectos propios y de clase. En cada uno cuento qué problema resuelve y cómo lo hice.": "Personal and class projects. For each one I explain the problem it solves and how I built it.",
     "Filtrar proyectos": "Filter projects",
     "Todos": "All",
@@ -198,9 +198,7 @@ const traducciones = {
     "Descargar CV": "Download CV",
     "Estoy haciendo el ciclo de": "I'm doing the",
     "Desarrollo de Aplicaciones Web (DAW) bilingüe": "bilingual Web Application Development (DAW)",
-    "en Granada. Me gusta entender cómo funcionan las cosas y dejar el código ordenado. Ahora busco unas prácticas en un equipo real, donde pueda aportar y aprender de gente con más experiencia.":
-        "programme in Granada. I like understanding how things work and keeping my code tidy. Now I'm looking for an internship with a real team, where I can contribute and learn from more experienced people.",
-    "Buscando prácticas": "Looking for an internship",
+    "Abierto a proyectos": "Open to projects",
     "Ver mis proyectos": "See my projects",
     "Escríbeme": "Get in touch",
     "2º DAW": "2nd-year DAW",
@@ -220,8 +218,6 @@ const traducciones = {
     "Visualizar →": "View →",
     "Con qué trabajo": "What I work with",
     "¿Buscas un Desarrollador Junior?": "Looking for a Junior Developer?",
-    "Si tu empresa acepta alumnos en prácticas, me encantaría hablar contigo. Con un correo es suficiente para empezar.":
-        "If your company takes on interns, I'd love to talk to you. An email is enough to get started.",
 
     /* ---------- experiencia.html ---------- */
     "Experiencia y formación": "Experience and education",
@@ -365,8 +361,8 @@ const traducciones = {
 
     /* ---------- contacto.html ---------- */
     "Hablemos": "Let's talk",
-    "Para unas prácticas, una duda sobre algún proyecto o simplemente para saludar.":
-        "About an internship, a question about a project, or just to say hi.",
+    "Para una propuesta de trabajo, una duda sobre algún proyecto o simplemente para saludar.":
+        "About a job opportunity, a question about a project, or just to say hi.",
     "Cómo contactarme": "How to reach me",
     "El correo y LinkedIn son lo que más miro. Suelo contestar el mismo día.":
         "Email and LinkedIn are what I check most. I usually reply the same day.",
@@ -429,7 +425,7 @@ const traducciones = {
     /* ---------- Atributos (placeholder, alt, aria-label) ---------- */
     "Tu nombre": "Your name",
     "tu@correo.com": "you@email.com",
-    "Prácticas, proyecto, saludo...": "Internship, project, hello...",
+    "Trabajo, proyecto, saludo...": "Job, project, hello...",
     "Cuéntame...": "Tell me...",
     "Captura del microsite de Bad Bunny": "Screenshot of the Bad Bunny microsite",
     "Abrir menú": "Open menu",

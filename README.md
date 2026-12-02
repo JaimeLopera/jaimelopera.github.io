@@ -1,6 +1,6 @@
 # Portfolio de Jaime Lopera
 
-Web personal de Jaime Lopera Velázquez, estudiante de 2º de Desarrollo de Aplicaciones Web (DAW bilingüe) en Granada. Su objetivo es presentar su perfil y conseguir unas prácticas en desarrollo web.
+Web personal de Jaime Lopera Velázquez, estudiante de 2º de Desarrollo de Aplicaciones Web (DAW bilingüe) en Granada. Su objetivo es presentar su perfil y mostrar sus proyectos de desarrollo web.
 
 **Web publicada:** https://jaimelopera.github.io
 
