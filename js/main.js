@@ -515,4 +515,44 @@ if (contactForm) {
         window.addEventListener("resize", () => moverA(activo));
         window.addEventListener("load", () => moverA(activo));
     }
+    // 14. Lupa en las capturas: al pasar el ratón se amplía la zona que hay
+    //     debajo del cursor, dentro de su propio marco, para leer los detalles.
+    if (conRaton) {
+        const lupas = [];
+
+        document.querySelectorAll(".historia-portada img, .caso-portada img, .caso-galeria img").forEach(img => {
+            const marco = document.createElement("span");
+            marco.className = "zoom-marco";
+            img.before(marco);
+            marco.append(img);
+            lupas.push({ marco, ampliar: img, fuente: () => img });
+        });
+
+        document.querySelectorAll(".dispositivo-pantalla").forEach(pantalla => {
+            lupas.push({ marco: pantalla, ampliar: pantalla, fuente: () => pantalla.querySelector(".captura.activa") });
+        });
+
+        lupas.forEach(({ marco, ampliar, fuente }) => {
+            ampliar.classList.add("zoomable");
+            marco.classList.add("zoom-cursor");
+
+            const mover = (evento) => {
+                const caja = marco.getBoundingClientRect();
+                const x = ((evento.clientX - caja.left) / caja.width) * 100;
+                const y = ((evento.clientY - caja.top) / caja.height) * 100;
+                ampliar.style.transformOrigin = x + "% " + y + "%";
+            };
+
+            marco.addEventListener("mouseenter", (evento) => {
+                // Se amplía hasta el tamaño real de la imagen (entre 1,8x y 3x)
+                const img = fuente();
+                const real = img && img.naturalWidth ? img.naturalWidth / img.getBoundingClientRect().width : 2;
+                ampliar.style.setProperty("--zoom", Math.min(3, Math.max(1.8, real)).toFixed(2));
+                mover(evento);
+                ampliar.classList.add("zoom-activo");
+            });
+            marco.addEventListener("mousemove", mover);
+            marco.addEventListener("mouseleave", () => ampliar.classList.remove("zoom-activo"));
+        });
+    }
 });

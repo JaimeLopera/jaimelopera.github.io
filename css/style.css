@@ -3455,3 +3455,48 @@ a.proyecto-visual {
     flex-direction: column;
     gap: 0.35rem;
 }
+
+/* --- Lupa en las capturas (solo con ratón) --- */
+.zoom-marco {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    line-height: 0;
+}
+
+.historia-portada .zoom-marco {
+    border-radius: 18px;
+    box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.45);
+}
+
+.historia-portada .zoom-marco img {
+    box-shadow: none;
+}
+
+.caso-portada .zoom-marco {
+    border-radius: 0;
+}
+
+.zoom-cursor {
+    cursor: zoom-in;
+}
+
+.zoomable {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.zoomable.zoom-activo {
+    transform: scale(var(--zoom, 2));
+}
+
+/* La barra del marco del dispositivo queda por encima de la captura ampliada */
+.dispositivo-barra {
+    position: relative;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zoomable {
+        transition: none;
+    }
+}
