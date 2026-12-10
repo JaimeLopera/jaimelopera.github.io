@@ -536,6 +536,18 @@ if (contactForm) {
             ampliar.classList.add("zoomable");
             marco.classList.add("zoom-cursor");
 
+            // Aviso pequeño en las capturas grandes para que se sepa que se pueden ampliar
+            const grande = marco.closest(".historia-portada, .dispositivo");
+            if (grande) {
+                const aviso = document.createElement("span");
+                aviso.className = "zoom-aviso";
+                aviso.setAttribute("aria-hidden", "true");
+                aviso.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg><span>Pasa el ratón para ampliar</span>';
+                grande.append(aviso);
+                marco.addEventListener("mouseenter", () => grande.classList.add("zoom-usado"));
+                marco.addEventListener("mouseleave", () => grande.classList.remove("zoom-usado"));
+            }
+
             const mover = (evento) => {
                 const caja = marco.getBoundingClientRect();
                 const x = ((evento.clientX - caja.left) / caja.width) * 100;

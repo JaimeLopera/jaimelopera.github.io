@@ -3495,6 +3495,35 @@ a.proyecto-visual {
     z-index: 2;
 }
 
+.historia-portada,
+.dispositivo {
+    position: relative;
+}
+
+.zoom-aviso {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: #fff;
+    background: rgba(11, 16, 32, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.zoom-usado .zoom-aviso {
+    opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .zoomable {
         transition: none;
