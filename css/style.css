@@ -1648,6 +1648,20 @@ html.tema-vt::view-transition-new(root) {
     padding: 2rem 0 6rem;
 }
 
+.historia-portada {
+    margin: 0 auto clamp(3rem, 7vw, 5.5rem);
+    max-width: 1200px;
+}
+
+.historia-portada img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.45);
+}
+
 .historia-contenedor {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -2028,6 +2042,15 @@ html.tema-vt::view-transition-new(root) {
     grid-row: 1 / span 2;
 }
 
+/* Dos móviles: cada uno en su columna, a la derecha de las capturas */
+.caso-galeria-dos-moviles {
+    grid-template-columns: 1fr 1fr 0.42fr 0.42fr;
+}
+
+.caso-galeria-dos-moviles .caso-galeria-movil ~ .caso-galeria-movil {
+    grid-column: 4;
+}
+
 .caso-galeria figcaption {
     font-size: 0.85rem;
     color: var(--text-muted);
@@ -2045,7 +2068,8 @@ html.tema-vt::view-transition-new(root) {
         grid-template-columns: 1fr;
     }
 
-    .caso-galeria-movil {
+    .caso-galeria-movil,
+    .caso-galeria-dos-moviles .caso-galeria-movil ~ .caso-galeria-movil {
         grid-column: auto;
         grid-row: auto;
         width: 55%;
