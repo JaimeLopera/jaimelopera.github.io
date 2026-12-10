@@ -12,6 +12,9 @@
 const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
+    "¿Necesitas una web?": "Need a website?",
+    "También hago webs por encargo para pequeños negocios.": "I also build websites for small businesses on request.",
+    "Ver mi servicio en Fiverr": "See my service on Fiverr",
     "Sección de la historia del chef en la portada": "The chef's story section on the homepage",
     "Nuestra historia": "Our story",
     "Portada de Hotaru en el móvil": "Hotaru homepage on mobile",
