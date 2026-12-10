@@ -3479,7 +3479,7 @@ a.proyecto-visual {
     max-width: none;
     max-height: none;
     margin: 0;
-    padding: clamp(1rem, 4vw, 3rem);
+    padding: clamp(1rem, 3vw, 2.5rem) clamp(4rem, 7vw, 6rem);
     border: none;
     background: transparent;
     display: none;
@@ -3565,6 +3565,17 @@ a.proyecto-visual {
     display: none;
 }
 
+/* Las flechas van fijas a los lados de la pantalla, sea cual sea la foto */
+.visor-anterior,
+.visor-siguiente {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.visor-anterior { left: clamp(0.75rem, 2vw, 1.5rem); }
+.visor-siguiente { right: clamp(0.75rem, 2vw, 1.5rem); }
+
 .visor-cerrar {
     position: absolute;
     top: clamp(0.75rem, 2vw, 1.5rem);
@@ -3572,10 +3583,15 @@ a.proyecto-visual {
 }
 
 @media (max-width: 700px) {
+    .visor {
+        padding: 1rem 1rem 5rem;
+    }
+
     .visor-anterior,
     .visor-siguiente {
-        position: absolute;
+        top: auto;
         bottom: 1rem;
+        transform: none;
     }
 
     .visor-anterior { left: calc(50% - 56px); }
