@@ -12,7 +12,9 @@
 const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
-    "Pasa el ratón para ampliar": "Hover to zoom in",
+    "Captura ampliada": "Enlarged screenshot",
+    "Anterior": "Previous",
+    "Siguiente": "Next",
     /* ---------- Dashboard (dic 2026: bot de Telegram) ---------- */
     "Un dashboard y un bot de Telegram con IA que uso cada día.": "A dashboard and an AI Telegram bot that I use every day.",
     "Aprendo construyendo cosas que uso de verdad: un dashboard y un bot para organizar mi semana y mis finanzas, unas notas de todo lo que estudio y webs que diseño antes en Figma. La IA la uso como una herramienta más, entendiendo lo que hace.": "I learn by building things I actually use: a dashboard and a bot to organise my week and my money, notes on everything I study, and websites I design in Figma first. I use AI as one more tool, understanding what it does.",

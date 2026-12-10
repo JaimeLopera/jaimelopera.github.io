@@ -3456,76 +3456,141 @@ a.proyecto-visual {
     gap: 0.35rem;
 }
 
-/* --- Lupa en las capturas (solo con ratón) --- */
-.zoom-marco {
-    display: block;
-    overflow: hidden;
-    border-radius: 12px;
-    line-height: 0;
-}
-
-.historia-portada .zoom-marco {
-    border-radius: 18px;
-    box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.45);
-}
-
-.historia-portada .zoom-marco img {
-    box-shadow: none;
-}
-
-.caso-portada .zoom-marco {
-    border-radius: 0;
-}
-
-.zoom-cursor {
+/* --- Visor de capturas del caso de estudio --- */
+.ampliable {
     cursor: zoom-in;
+    border-radius: 12px;
+    outline-offset: 4px;
 }
 
-.zoomable {
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+.ampliable img {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
 }
 
-.zoomable.zoom-activo {
-    transform: scale(var(--zoom, 2));
+.ampliable:hover img,
+.ampliable:focus-visible img {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.45);
 }
 
-/* La barra del marco del dispositivo queda por encima de la captura ampliada */
-.dispositivo-barra {
-    position: relative;
-    z-index: 2;
-}
-
-.historia-portada,
-.dispositivo {
-    position: relative;
-}
-
-.zoom-aviso {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    z-index: 3;
-    display: inline-flex;
+.visor {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    border: none;
+    background: transparent;
+    display: none;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    line-height: 1;
-    color: #fff;
-    background: rgba(11, 16, 32, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(8px);
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+    justify-content: center;
+    gap: 1rem;
 }
 
-.zoom-usado .zoom-aviso {
-    opacity: 0;
+.visor[open] {
+    display: flex;
+}
+
+.visor::backdrop {
+    background: rgba(8, 10, 20, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.visor-figura {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.visor-figura img {
+    display: block;
+    max-width: min(1400px, 100%);
+    max-height: calc(100dvh - 7rem);
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+    cursor: default;
+}
+
+.visor-figura figcaption {
+    color: #fff;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.visor[open] .visor-figura {
+    animation: visor-entrar 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.visor[open]::backdrop {
+    animation: visor-fondo 0.35s ease;
+}
+
+@keyframes visor-entrar {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes visor-fondo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.visor-boton {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(11, 16, 32, 0.6);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.visor-boton:hover {
+    background: rgba(11, 16, 32, 0.9);
+}
+
+.visor-boton[hidden] {
+    display: none;
+}
+
+.visor-cerrar {
+    position: absolute;
+    top: clamp(0.75rem, 2vw, 1.5rem);
+    right: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+@media (max-width: 700px) {
+    .visor-anterior,
+    .visor-siguiente {
+        position: absolute;
+        bottom: 1rem;
+    }
+
+    .visor-anterior { left: calc(50% - 56px); }
+    .visor-siguiente { right: calc(50% - 56px); }
+
+    .visor-figura img {
+        max-height: calc(100dvh - 9rem);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .zoomable {
+    .ampliable img,
+    .visor[open] .visor-figura,
+    .visor[open]::backdrop {
         transition: none;
+        animation: none;
     }
 }

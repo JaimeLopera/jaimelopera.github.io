@@ -515,56 +515,85 @@ if (contactForm) {
         window.addEventListener("resize", () => moverA(activo));
         window.addEventListener("load", () => moverA(activo));
     }
-    // 14. Lupa en las capturas: al pasar el ratón se amplía la zona que hay
-    //     debajo del cursor, dentro de su propio marco, para leer los detalles.
-    if (conRaton) {
-        const lupas = [];
+    // 14. Ampliar las capturas de la galería del caso de estudio:
+    //     al hacer clic se abren en grande y el resto de la web queda difuminado.
+    const visor = document.createElement("dialog");
+    visor.className = "visor";
+    visor.setAttribute("aria-label", "Captura ampliada");
+    visor.innerHTML = `
+        <button type="button" class="visor-boton visor-cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" class="visor-boton visor-anterior" aria-label="Anterior">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <figure class="visor-figura">
+            <img alt="">
+            <figcaption></figcaption>
+        </figure>
+        <button type="button" class="visor-boton visor-siguiente" aria-label="Siguiente">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>`;
+    document.body.append(visor);
 
-        document.querySelectorAll(".historia-portada img, .caso-portada img, .caso-galeria img").forEach(img => {
-            const marco = document.createElement("span");
-            marco.className = "zoom-marco";
-            img.before(marco);
-            marco.append(img);
-            lupas.push({ marco, ampliar: img, fuente: () => img });
-        });
+    const visorImg = visor.querySelector("img");
+    const visorPie = visor.querySelector("figcaption");
+    let grupo = [];
+    let posicion = 0;
 
-        document.querySelectorAll(".dispositivo-pantalla").forEach(pantalla => {
-            lupas.push({ marco: pantalla, ampliar: pantalla, fuente: () => pantalla.querySelector(".captura.activa") });
-        });
+    const pintarVisor = () => {
+        const figura = grupo[posicion];
+        const img = figura.querySelector("img");
+        visorImg.src = img.currentSrc || img.src;
+        visorImg.alt = img.alt;
+        visorImg.classList.toggle("visor-movil", img.naturalHeight > img.naturalWidth);
+        const pie = figura.querySelector("figcaption");
+        visorPie.textContent = pie ? pie.textContent : "";
+        const varias = grupo.length > 1;
+        visor.querySelector(".visor-anterior").hidden = !varias;
+        visor.querySelector(".visor-siguiente").hidden = !varias;
+    };
 
-        lupas.forEach(({ marco, ampliar, fuente }) => {
-            ampliar.classList.add("zoomable");
-            marco.classList.add("zoom-cursor");
+    const moverVisor = (paso) => {
+        posicion = (posicion + paso + grupo.length) % grupo.length;
+        pintarVisor();
+    };
 
-            // Aviso pequeño en las capturas grandes para que se sepa que se pueden ampliar
-            const grande = marco.closest(".historia-portada, .dispositivo");
-            if (grande) {
-                const aviso = document.createElement("span");
-                aviso.className = "zoom-aviso";
-                aviso.setAttribute("aria-hidden", "true");
-                aviso.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg><span>Pasa el ratón para ampliar</span>';
-                grande.append(aviso);
-                marco.addEventListener("mouseenter", () => grande.classList.add("zoom-usado"));
-                marco.addEventListener("mouseleave", () => grande.classList.remove("zoom-usado"));
-            }
-
-            const mover = (evento) => {
-                const caja = marco.getBoundingClientRect();
-                const x = ((evento.clientX - caja.left) / caja.width) * 100;
-                const y = ((evento.clientY - caja.top) / caja.height) * 100;
-                ampliar.style.transformOrigin = x + "% " + y + "%";
+    document.querySelectorAll(".caso-galeria").forEach(galeria => {
+        const figuras = [...galeria.querySelectorAll("figure")];
+        figuras.forEach((figura, i) => {
+            figura.classList.add("ampliable");
+            figura.tabIndex = 0;
+            figura.setAttribute("role", "button");
+            const abrir = () => {
+                grupo = figuras;
+                posicion = i;
+                pintarVisor();
+                visor.showModal();
             };
-
-            marco.addEventListener("mouseenter", (evento) => {
-                // Se amplía hasta el tamaño real de la imagen (entre 1,8x y 3x)
-                const img = fuente();
-                const real = img && img.naturalWidth ? img.naturalWidth / img.getBoundingClientRect().width : 2;
-                ampliar.style.setProperty("--zoom", Math.min(3, Math.max(1.8, real)).toFixed(2));
-                mover(evento);
-                ampliar.classList.add("zoom-activo");
+            figura.addEventListener("click", abrir);
+            figura.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    abrir();
+                }
             });
-            marco.addEventListener("mousemove", mover);
-            marco.addEventListener("mouseleave", () => ampliar.classList.remove("zoom-activo"));
         });
-    }
+    });
+
+    // Se cierra con la X, con Esc o haciendo clic fuera de la imagen
+    visor.addEventListener("click", (e) => {
+        if (e.target.closest(".visor-anterior")) return moverVisor(-1);
+        if (e.target.closest(".visor-siguiente")) return moverVisor(1);
+        if (!e.target.closest(".visor-figura img")) visor.close();
+    });
+
+    visor.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") moverVisor(-1);
+        if (e.key === "ArrowRight") moverVisor(1);
+    });
+
+    visor.addEventListener("close", () => {
+        if (grupo[posicion]) grupo[posicion].focus({ preventScroll: true });
+    });
 });
