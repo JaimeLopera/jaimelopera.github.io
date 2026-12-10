@@ -12,6 +12,23 @@
 const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
+    "Sección de la historia del chef en la portada": "The chef's story section on the homepage",
+    "Nuestra historia": "Our story",
+    "Portada de Hotaru en el móvil": "Hotaru homepage on mobile",
+    "Carta de invierno con los dos menús degustación": "Winter menu with the two tasting menus",
+    "La carta": "The menu",
+    "Platos de temporada": "Seasonal dishes",
+    "Platos de la temporada de invierno": "Dishes from the winter season",
+    "Carta de invierno en el móvil": "Winter menu on mobile",
+    "Carta en el móvil": "Menu on mobile",
+    "Tarjetas de los menús de invierno con sus precios": "Winter menu cards with their prices",
+    "Menús de invierno": "Winter menus",
+    "Calendario de la gira en el móvil": "Tour calendar on mobile",
+    "Gira en el móvil": "Tour on mobile",
+    "Último álbum y lista de canciones en el móvil": "Latest album and tracklist on mobile",
+    "Discografía en el móvil": "Discography on mobile",
+    "Lista de singles y colaboraciones con botón de reproducir": "List of singles and collaborations with a play button",
+    "Singles y colaboraciones": "Singles and collaborations",
     "Captura ampliada": "Enlarged screenshot",
     "Anterior": "Previous",
     "Siguiente": "Next",
