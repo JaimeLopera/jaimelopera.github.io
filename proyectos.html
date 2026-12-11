@@ -110,7 +110,7 @@
             <article class="project-card proyecto" data-category="propio" id="caso-dashboard">
                 <div class="proyecto-visual" data-abre="dialogo-dashboard">
                     <div class="project-img">
-                        <img src="resources/dashboard-todo.webp?v=4" alt="El dashboard personal en el ordenador, en el móvil y su bot de Telegram" loading="lazy" class="caso-miniatura" width="1600" height="960">
+                        <img src="resources/dashboard-todo.webp?v=6" alt="El dashboard personal en el ordenador, en el móvil y su bot de Telegram" loading="lazy" class="caso-miniatura" width="1600" height="960">
                     </div>
                 </div>
                 <div class="proyecto-texto">
@@ -207,7 +207,7 @@
             </button>
 
             <div class="caso-portada">
-                <img src="resources/dashboard-todo.webp?v=4" alt="Todas las partes del dashboard con datos de ejemplo" width="1600" height="960">
+                <img src="resources/dashboard-todo.webp?v=6" alt="Todas las partes del dashboard con datos de ejemplo" width="1600" height="960">
             </div>
 
             <div class="caso-cuerpo">
@@ -219,11 +219,12 @@
                     <div>
                         <h3>Qué hace</h3>
                         <ul>
-                            <li><strong>Bot de Telegram:</strong> un resumen cada mañana a las 7:30 y otro el domingo por la noche; apunta gastos, ingresos, exámenes, tareas y notas escritos como hablo, con botón para deshacer, y rehace el plan él solo cuando apunto algo nuevo, entrego algo o le digo que hoy no hay clase.</li>
-                            <li><strong>Hoy:</strong> lo que toca ahora con su cuenta atrás, el resto del día, las tareas, las entregas de la semana y el progreso de mis proyectos.</li>
-                            <li><strong>Semana:</strong> exámenes, entregas y compromisos puntuales; con eso la IA genera el plan de la semana.</li>
-                            <li><strong>Finanzas:</strong> movimientos con búsqueda, filtros, edición con deshacer, gráficos dibujados sin librerías y un objetivo de ahorro.</li>
-                            <li><strong>Encargos:</strong> un tablero para webs por encargo, separado de las finanzas personales (de momento, en vista previa).</li>
+                            <li><strong>Bot de Telegram:</strong> un resumen corto a las 7:30, un repaso a mediodía, el cierre del día por la noche y un resumen el domingo; apunta gastos, ingresos, exámenes, tareas y notas escritos como hablo, con botón para deshacer, y rehace el plan él solo cuando apunto algo nuevo, entrego algo o le digo que hoy no hay clase.</li>
+                            <li><strong>Hoy:</strong> lo que toca ahora con su cuenta atrás, el resto del día, las tareas, las entregas de la semana, el progreso de mis proyectos, los pasos y las prácticas de autoescuela.</li>
+                            <li><strong>Semana:</strong> exámenes, entregas y compromisos puntuales; con eso la IA genera el plan, que se consulta día a día con un selector.</li>
+                            <li><strong>Finanzas:</strong> todo en una pantalla: movimientos con búsqueda, filtros y edición con deshacer, gráficos dibujados sin librerías y un objetivo de ahorro.</li>
+                            <li><strong>Encargos:</strong> un tablero por estados para mis webs por encargo, separado de las finanzas personales. Los pedidos de Fiverr entran solos desde el correo y, al cobrarlos, el ingreso pasa a Finanzas.</li>
+                            <li><strong>Físico:</strong> los pasos del iPhone con el día de hoy, ayer, medias, racha, récords y una gráfica semanal que se recorre con flechas.</li>
                             <li><strong>iPhone:</strong> las entregas, exámenes y citas salen solas en la app Calendario con sus avisos, y un Atajo manda cada noche los pasos del día.</li>
                         </ul>
                     </div>
@@ -235,6 +236,7 @@
                             <li><strong>Bot:</strong> un webhook de Telegram a una Edge Function, y pg_cron que cada 15 minutos decide si toca mandar algo.</li>
                             <li><strong>IA:</strong> Gemini Flash-Lite de Google (con un modelo de Groq de respaldo), al que solo se llama desde las Edge Functions.</li>
                             <li><strong>Obsidian:</strong> un script en mi PC sube el progreso de los proyectos de mis notas y baja las notas que le mando al bot.</li>
+                            <li><strong>Correo:</strong> un Google Apps Script lee Gmail; la IA resume lo importante y reconoce los correos de pedidos de Fiverr.</li>
                             <li><strong>Calendario:</strong> una Edge Function genera un calendario iCalendar (.ics) al que se suscribe el iPhone, protegido con una clave en la dirección.</li>
                         </ul>
                     </div>
@@ -247,33 +249,43 @@
                     <li>Cada mensaje del bot queda registrado, así que cualquier cosa que apunta se puede deshacer con un botón.</li>
                     <li>El plan se genera en dos pasos, primero la estrategia y luego cada día, para no pasarse del límite de tokens; lo que ya ha pasado no se reescribe.</li>
                     <li>Mis notas de Obsidian no se suben a ningún sitio: solo viaja a la base de datos el progreso de cada proyecto.</li>
+                    <li>El mensaje de la mañana es corto a propósito: el plan hora por hora lo pido con /plan o con un botón.</li>
+                    <li>De Fiverr solo leo los correos oficiales de pedido: la IA dice qué ha pasado (pedido nuevo, entregado, completado…) y el código mueve el encargo, lo pone en el calendario y apunta el cobro.</li>
                     <li>Las clases son fijas y ninguna tarea puede quitarlas. Si un día no hay clase o cambia de hora, ese hueco lo recalcula el código y no la IA, así que el plan nunca se salta una clase por error.</li>
                 </ul>
 
                 <div class="caso-galeria caso-galeria-dos-moviles">
                     <figure>
-                        <img src="resources/dashboard-inicio.webp?v=4" alt="Página Hoy con lo que toca ahora y el resto del día" loading="lazy" width="1600" height="960">
+                        <img src="resources/dashboard-inicio.webp?v=6" alt="Página Hoy con lo que toca ahora y el resto del día" loading="lazy" width="1600" height="960">
                         <figcaption>Hoy</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="resources/dashboard-inicio-abajo.webp?v=6" alt="Página Hoy con las tareas, los proyectos, los pasos y las prácticas de autoescuela" loading="lazy" width="1600" height="960">
+                        <figcaption>Hoy: proyectos, pasos y autoescuela</figcaption>
                     </figure>
                     <figure class="caso-galeria-movil">
                         <img src="resources/dashboard-telegram.webp?v=5" alt="Mensaje de la mañana del bot de Telegram" loading="lazy" width="600" height="1298">
                         <figcaption>Bot de Telegram</figcaption>
                     </figure>
-                    <figure>
-                        <img src="resources/dashboard-plan.webp?v=4" alt="Plan semanal generado por la IA y compromisos puntuales" loading="lazy" width="1600" height="960">
-                        <figcaption>Semana</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="resources/dashboard-finanzas.webp?v=4" alt="Finanzas con el objetivo de ahorro y los gráficos" loading="lazy" width="1600" height="960">
-                        <figcaption>Finanzas</figcaption>
-                    </figure>
                     <figure class="caso-galeria-movil">
-                        <img src="resources/dashboard-inicio-movil.webp?v=4" alt="Página Hoy en el móvil" loading="lazy" width="600" height="1298">
+                        <img src="resources/dashboard-inicio-movil.webp?v=6" alt="Página Hoy en el móvil" loading="lazy" width="600" height="1298">
                         <figcaption>Móvil</figcaption>
                     </figure>
                     <figure>
-                        <img src="resources/dashboard-encargos.webp?v=4" alt="Tablero de webs por encargo en vista previa" loading="lazy" width="1600" height="960">
+                        <img src="resources/dashboard-plan.webp?v=6" alt="Plan de la semana generado por la IA, con un selector de días" loading="lazy" width="1600" height="960">
+                        <figcaption>Semana</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="resources/dashboard-finanzas.webp?v=6" alt="Finanzas en una sola pantalla con el objetivo de ahorro y los gráficos" loading="lazy" width="1600" height="960">
+                        <figcaption>Finanzas</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="resources/dashboard-encargos.webp?v=6" alt="Tablero de webs por encargo con sus estados" loading="lazy" width="1600" height="960">
                         <figcaption>Encargos</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="resources/dashboard-fisico.webp?v=6" alt="Página Físico con los pasos, las medias, la racha y los récords" loading="lazy" width="1600" height="960">
+                        <figcaption>Físico</figcaption>
                     </figure>
                 </div>
 
@@ -469,6 +481,6 @@
     </footer>
 
     <script src="js/main.js?v=20261210e"></script>
-    <script src="js/idiomas.js?v=20261202a"></script>
+    <script src="js/idiomas.js?v=20261211a"></script>
 </body>
 </html>
