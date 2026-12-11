@@ -98,7 +98,7 @@ const traducciones = {
     "Físico:": "Fitness:",
     "los pasos del iPhone con el día de hoy, ayer, medias, racha, récords y una gráfica semanal que se recorre con flechas.": "my iPhone steps with today, yesterday, averages, streak, records and a weekly chart you can browse with arrows.",
     "iPhone:": "iPhone:",
-    "las entregas, exámenes y citas salen solas en la app Calendario con sus avisos, y un Atajo manda cada noche los pasos del día.": "deadlines, exams and appointments show up on their own in the Calendar app with reminders, and a Shortcut sends the day's steps every night.",
+    "las entregas, exámenes y citas salen solas en la app Calendario con sus avisos, y una automatización de Atajos manda los pasos sola a lo largo del día.": "deadlines, exams and appointments show up on their own in the Calendar app with reminders, and a Shortcuts automation sends my steps automatically throughout the day.",
     "Frontend:": "Frontend:",
     "Backend:": "Backend:",
     "Supabase, con login por correo, PostgreSQL con RLS en todas las tablas y ocho Edge Functions en Deno.": "Supabase, with email login, PostgreSQL with RLS on every table and eight Edge Functions on Deno.",
@@ -122,7 +122,7 @@ const traducciones = {
     "Gastos e ingresos escritos como hablo, todo en una pantalla y un objetivo de ahorro que solo cuenta un porcentaje de lo que gano trabajando. Los pedidos de Fiverr van solos a Encargos y, al cobrarlos, a Finanzas.": "Expenses and income written the way I talk, all on one screen, and a savings goal that only counts a percentage of what I earn from work. Fiverr orders go straight to Commissions and, once paid, to Finance.",
     "Página Físico con los pasos del iPhone": "Fitness page with my iPhone steps",
     "Los pasos, sin tocar nada": "Steps, hands-free",
-    "Un Atajo del iPhone manda cada noche los pasos del día. En Físico veo las medias, la racha y los récords, y el bot me dice por la mañana si ayer anduve más o menos que el día anterior.": "An iPhone Shortcut sends the day's steps every night. In Fitness I see my averages, streak and records, and in the morning the bot tells me whether I walked more or less than the day before.",
+    "Una automatización de Atajos del iPhone manda los pasos cada vez que abro una app que uso a diario, así que se actualizan solos sin que yo haga nada. En Físico veo las medias, la racha y los récords, y el bot me dice por la mañana si ayer anduve más o menos que el día anterior.": "A Shortcuts automation on my iPhone sends my steps every time I open an app I use daily, so they update on their own without me doing anything. In Fitness I see my averages, streak and records, and in the morning the bot tells me whether I walked more or less than the day before.",
     "Edge Functions": "Edge Functions",
     "frameworks": "frameworks",
     /* ---------- Proyectos (rediseño) ---------- */
