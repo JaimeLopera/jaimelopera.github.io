@@ -219,21 +219,23 @@
                     <div>
                         <h3>Qué hace</h3>
                         <ul>
-                            <li><strong>Bot de Telegram:</strong> un resumen cada mañana a las 7:30 y otro el domingo por la noche; apunta gastos, ingresos, exámenes, tareas y notas escritos como hablo, con botón para deshacer, y reorganiza el día si le digo que ya he entregado algo.</li>
+                            <li><strong>Bot de Telegram:</strong> un resumen cada mañana a las 7:30 y otro el domingo por la noche; apunta gastos, ingresos, exámenes, tareas y notas escritos como hablo, con botón para deshacer, y rehace el plan él solo cuando apunto algo nuevo, entrego algo o le digo que hoy no hay clase.</li>
                             <li><strong>Hoy:</strong> lo que toca ahora con su cuenta atrás, el resto del día, las tareas, las entregas de la semana y el progreso de mis proyectos.</li>
                             <li><strong>Semana:</strong> exámenes, entregas y compromisos puntuales; con eso la IA genera el plan de la semana.</li>
                             <li><strong>Finanzas:</strong> movimientos con búsqueda, filtros, edición con deshacer, gráficos dibujados sin librerías y un objetivo de ahorro.</li>
                             <li><strong>Encargos:</strong> un tablero para webs por encargo, separado de las finanzas personales (de momento, en vista previa).</li>
+                            <li><strong>iPhone:</strong> las entregas, exámenes y citas salen solas en la app Calendario con sus avisos, y un Atajo manda cada noche los pasos del día.</li>
                         </ul>
                     </div>
                     <div>
                         <h3>Cómo está hecho</h3>
                         <ul>
                             <li><strong>Frontend:</strong> HTML, CSS y JavaScript sin frameworks, desplegado en Vercel desde GitHub e instalable como app en el móvil.</li>
-                            <li><strong>Backend:</strong> Supabase, con login por correo, PostgreSQL con RLS en todas las tablas y seis Edge Functions en Deno.</li>
+                            <li><strong>Backend:</strong> Supabase, con login por correo, PostgreSQL con RLS en todas las tablas y ocho Edge Functions en Deno.</li>
                             <li><strong>Bot:</strong> un webhook de Telegram a una Edge Function, y pg_cron que cada 15 minutos decide si toca mandar algo.</li>
                             <li><strong>IA:</strong> Gemini Flash-Lite de Google (con un modelo de Groq de respaldo), al que solo se llama desde las Edge Functions.</li>
                             <li><strong>Obsidian:</strong> un script en mi PC sube el progreso de los proyectos de mis notas y baja las notas que le mando al bot.</li>
+                            <li><strong>Calendario:</strong> una Edge Function genera un calendario iCalendar (.ics) al que se suscribe el iPhone, protegido con una clave en la dirección.</li>
                         </ul>
                     </div>
                 </div>
@@ -245,6 +247,7 @@
                     <li>Cada mensaje del bot queda registrado, así que cualquier cosa que apunta se puede deshacer con un botón.</li>
                     <li>El plan se genera en dos pasos, primero la estrategia y luego cada día, para no pasarse del límite de tokens; lo que ya ha pasado no se reescribe.</li>
                     <li>Mis notas de Obsidian no se suben a ningún sitio: solo viaja a la base de datos el progreso de cada proyecto.</li>
+                    <li>Las clases son fijas y ninguna tarea puede quitarlas. Si un día no hay clase o cambia de hora, ese hueco lo recalcula el código y no la IA, así que el plan nunca se salta una clase por error.</li>
                 </ul>
 
                 <div class="caso-galeria caso-galeria-dos-moviles">
@@ -253,7 +256,7 @@
                         <figcaption>Hoy</figcaption>
                     </figure>
                     <figure class="caso-galeria-movil">
-                        <img src="resources/dashboard-telegram.webp?v=4" alt="Mensaje de la mañana del bot de Telegram" loading="lazy" width="600" height="1298">
+                        <img src="resources/dashboard-telegram.webp?v=5" alt="Mensaje de la mañana del bot de Telegram" loading="lazy" width="600" height="1298">
                         <figcaption>Bot de Telegram</figcaption>
                     </figure>
                     <figure>
