@@ -124,7 +124,7 @@ const traducciones = {
     "Los pasos, sin tocar nada": "Steps, hands-free",
     "Una automatización de Atajos del iPhone manda los pasos cada vez que abro una app que uso a diario, así que se actualizan solos sin que yo haga nada. En Físico veo las medias, la racha y los récords, y el bot me dice por la mañana si ayer anduve más o menos que el día anterior.": "A Shortcuts automation on my iPhone sends my steps every time I open an app I use daily, so they update on their own without me doing anything. In Fitness I see my averages, streak and records, and in the morning the bot tells me whether I walked more or less than the day before.",
     "Edge Functions": "Edge Functions",
-    "frameworks": "frameworks",
+    "comandos en el bot": "bot commands",
     /* ---------- Proyectos (rediseño) ---------- */
     "Cuatro proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.": "Four projects built from start to finish. For each one I explain what problem it solves and how I built it.",
     "Web de un restaurante": "Restaurant website",
