@@ -95,10 +95,6 @@
                     <span class="indice-nombre">Web de un restaurante</span>
                     <span class="indice-dato">Trabajo de clase</span>
                 </a>
-                <a href="#caso-microsite">
-                    <span class="indice-nombre">Portfolio de un artista</span>
-                    <span class="indice-dato">Trabajo de clase</span>
-                </a>
                 <a href="#caso-devnotes">
                     <span class="indice-nombre">DevNotes</span>
                     <span class="indice-dato">Proyecto propio</span>
@@ -144,27 +140,6 @@
                     <div class="project-links">
                         <button type="button" class="btn-primary abrir-caso" data-dialogo="dialogo-restaurante">Ver caso de estudio</button>
                         <a href="https://jaimelopera.github.io/website-restaurant/web/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visitar la web ↗</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card proyecto" data-category="clase" id="caso-microsite">
-                <div class="proyecto-visual" data-abre="dialogo-microsite">
-                    <div class="project-img">
-                        <img src="resources/microsite-badbunny.webp" alt="Captura del microsite de Bad Bunny" loading="lazy" class="caso-miniatura" width="1000" height="625">
-                    </div>
-                </div>
-                <div class="proyecto-texto">
-                    <span class="project-type tipo-clase">Trabajo de clase</span>
-                    <h2>Portfolio de un artista</h2>
-                    <p class="proyecto-resumen">Práctica de Diseño de Interfaces Web. Primero hice el mockup en Figma y luego lo pasé a código, intentando que se viera igual que el diseño.</p>
-                    <dl class="proyecto-datos">
-                        <div><dt>Tecnologías</dt><dd>HTML, CSS y Figma</dd></div>
-                        <div><dt>Reglas</dt><dd>Sin JavaScript y sin grid</dd></div>
-                    </dl>
-                    <div class="project-links">
-                        <button type="button" class="btn-primary abrir-caso" data-dialogo="dialogo-microsite">Ver caso de estudio</button>
-                        <a href="https://jaimelopera.github.io/microsite-badbunny/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visitar la web ↗</a>
                     </div>
                 </div>
             </article>
@@ -380,78 +355,6 @@
         </div>
     </dialog>
 
-    <dialog class="caso" id="dialogo-microsite" aria-labelledby="caso-titulo-microsite">
-        <div class="caso-contenido">
-            <button type="button" class="caso-cerrar" aria-label="Cerrar">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-            </button>
-
-            <div class="caso-portada">
-                <img src="resources/microsite-badbunny.webp" alt="Portada del microsite de Bad Bunny" width="1000" height="625">
-            </div>
-
-            <div class="caso-cuerpo">
-                <span class="project-type tipo-clase">Trabajo de clase</span>
-                <h2 id="caso-titulo-microsite">Portfolio de un artista</h2>
-                <p class="caso-intro">Práctica de Diseño de Interfaces Web en 2º de DAW: un microsite en inglés de cinco secciones sobre un artista. Elegí a Bad Bunny.</p>
-
-                <div class="caso-columnas">
-                    <div>
-                        <h3>Qué pedían</h3>
-                        <ul>
-                            <li>Cinco secciones: Home, Biography, Albums, On Tour y Contact.</li>
-                            <li>Primero el mockup y después la web funcionando, responsive.</li>
-                            <li>Accesibilidad: contraste, navegación con teclado, textos alternativos, WCAG y heurísticas de Nielsen.</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Las reglas</h3>
-                        <ul>
-                            <li><strong>Sin JavaScript:</strong> todo lo interactivo tenía que salir con HTML y CSS.</li>
-                            <li><strong>Sin grid:</strong> toda la maquetación con flexbox.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <h3>Cómo lo resolví</h3>
-                <ul class="caso-decisiones">
-                    <li>Diseñé todo el mockup en Figma antes de escribir código, empezando por la versión móvil.</li>
-                    <li>El slider de álbumes funciona con radios y el selector :has(), que deciden qué discos se ven y qué flechas aparecen.</li>
-                    <li>El calendario de conciertos usa radios y :checked: al elegir una fecha cambian la ciudad, los botones y el mapa de Google Maps.</li>
-                    <li>Las fuentes van alojadas en local con @font-face, para que la web funcione aunque no haya internet.</li>
-                    <li>En el formulario uso labels ocultos con una clase visually-hidden en lugar de aria-label.</li>
-                </ul>
-
-                <div class="caso-galeria caso-galeria-dos-moviles">
-                    <figure>
-                        <img src="resources/microsite-calendario.webp" alt="Calendario de conciertos de noviembre con las fechas marcadas" loading="lazy" width="900" height="720">
-                        <figcaption>Calendario de conciertos, solo con CSS</figcaption>
-                    </figure>
-                    <figure class="caso-galeria-movil">
-                        <img src="resources/microsite-movil-gira.webp" alt="Calendario de la gira en el móvil" loading="lazy" width="600" height="1298">
-                        <figcaption>Gira en el móvil</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="resources/microsite-contacto.webp" alt="Formulario de contacto del microsite" loading="lazy" width="900" height="626">
-                        <figcaption>Formulario de contacto</figcaption>
-                    </figure>
-                    <figure class="caso-galeria-movil">
-                        <img src="resources/microsite-movil-disco.webp" alt="Último álbum y lista de canciones en el móvil" loading="lazy" width="600" height="1298">
-                        <figcaption>Discografía en el móvil</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="resources/microsite-singles.webp" alt="Lista de singles y colaboraciones con botón de reproducir" loading="lazy" width="1440" height="864">
-                        <figcaption>Singles y colaboraciones</figcaption>
-                    </figure>
-                </div>
-
-                <div class="caso-enlaces">
-                    <a href="https://jaimelopera.github.io/microsite-badbunny/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visitar la web ↗</a>
-                    <a href="https://github.com/JaimeLopera/microsite-badbunny" target="_blank" rel="noopener noreferrer" class="btn-secondary">Ver el código en GitHub ↗</a>
-                </div>
-            </div>
-        </div>
-    </dialog>
     <footer class="footer">
         <div class="footer-cta">
             <div class="section-container footer-cta-contenedor">
