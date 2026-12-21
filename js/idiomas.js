@@ -12,13 +12,20 @@
 const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
+    "Diseño y programo webs a medida para negocios y proyectos: desde una landing hasta la web completa. Se contrata a través de Fiverr.": "I design and build custom websites for businesses and projects, from a landing page to a full site. Hired through Fiverr.",
+    "Para cualquier otro proyecto": "For any other project",
+    "¿Necesitas otra web?": "Need a different website?",
+    "Los dos servicios de arriba son los que tengo de ejemplo, pero hago webs para cualquier negocio: una tienda pequeña, un portfolio, una landing para un evento… Cuéntame qué necesitas y te preparo una oferta a medida.": "The two services above are the ones I have examples of, but I build websites for any business: a small shop, a portfolio, a landing page for an event… Tell me what you need and I'll put together a custom offer.",
+    "Escríbeme en Fiverr": "Message me on Fiverr",
+    "Contactar": "Get in touch",
+    "¿Solo haces webs de restaurantes?": "Do you only build restaurant websites?",
+    "No. Son los ejemplos que tengo publicados, pero hago webs para cualquier negocio o proyecto. Escríbeme y te preparo una oferta a medida en Fiverr.": "No. Those are the examples I have published, but I build websites for any business or project. Message me and I'll send you a custom offer on Fiverr.",
     "Asador a la brasa, cálido y con carácter": "A wood-fire grill, warm and full of character",
     "Cocina mediterránea con terraza, luminosa": "A bright Mediterranean kitchen with a terrace",
     "Portada de la demo Ardenta": "Ardenta demo homepage",
     "Portada de la demo Parravia": "Parravia demo homepage",
     "La carta de la demo Ardenta, con los platos y sus fotos": "The Ardenta demo's menu, with its dishes and photos",
     "Webs por encargo": "Custom websites",
-    "Paso diseños de Figma a código y hago webs para restaurantes. Se contrata a través de Fiverr.": "I turn Figma designs into code and build websites for restaurants. Hired through Fiverr.",
     "Pago protegido por Fiverr": "Payment protected by Fiverr",
     "Todo por mensaje": "Everything by message",
     "Tu web, en tu dominio": "Your website, on your domain",
