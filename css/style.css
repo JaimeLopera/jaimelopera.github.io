@@ -3641,3 +3641,213 @@ a.proyecto-visual {
     margin-top: auto;
     padding-top: 0.5rem;
 }
+
+/* --- Página de servicios --- */
+.servicios-antetitulo {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-text);
+}
+
+.servicios-garantias {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    padding: 0;
+}
+
+.servicios-garantias li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card-bg) 75%, transparent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.servicios-garantias svg,
+.servicio-incluye svg {
+    flex-shrink: 0;
+    color: var(--primary-text);
+}
+
+.servicio-marco {
+    overflow: hidden;
+}
+
+.servicio-imagen {
+    transition: transform 0.8s var(--ease-out);
+}
+
+.servicio-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.servicio-etiqueta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.servicio-precio {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.servicio-incluye {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0.25rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--border);
+}
+
+.servicio-incluye li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.servicio-incluye svg {
+    margin-top: 0.2rem;
+}
+
+.demos-rejilla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.tesela.demo-tesela {
+    flex: 1 1 18rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.demo-marco {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.demo-marco img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.8s var(--ease-out);
+}
+
+.demo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem 1.1rem;
+}
+
+.demo-texto h3,
+.demo-texto p {
+    margin: 0;
+}
+
+.demo-texto .link-arrow {
+    color: var(--primary-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tesela.demo-tesela:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .tesela.demo-tesela:hover .demo-marco img,
+    .tesela.servicio:hover .servicio-imagen {
+        transform: scale(1.04);
+    }
+
+    .tesela.demo-tesela:hover .link-arrow {
+        transform: translateX(4px);
+    }
+}
+
+.faq-lista {
+    max-width: 52rem;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-weight: 700;
+    color: var(--heading);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--primary-text);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-item p {
+    max-width: 60ch;
+    margin: 0;
+    padding: 0 0 1.35rem;
+    color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .servicio-imagen,
+    .demo-marco img,
+    .faq-item summary::after {
+        transition: none;
+    }
+}
