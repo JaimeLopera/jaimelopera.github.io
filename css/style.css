@@ -3600,3 +3600,44 @@ a.proyecto-visual {
         animation: none;
     }
 }
+
+/* --- Servicios (portada) --- */
+.servicios-rejilla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.tesela.servicio {
+    flex: 1 1 22rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.servicio-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.servicio-cuerpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+}
+
+.servicio-cuerpo h3 {
+    margin: 0;
+}
+
+.servicio-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+}

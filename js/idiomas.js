@@ -12,9 +12,19 @@
 const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
+    "Ver mis servicios en Fiverr": "See my services on Fiverr",
+    "Servicios": "Services",
+    "Webs por encargo, contratadas a través de Fiverr.": "Custom websites, hired through Fiverr.",
+    "De Figma a web": "Figma to website",
+    "Paso tu diseño a HTML, CSS y JavaScript, adaptado a móvil, tableta y ordenador.": "I turn your design into HTML, CSS and JavaScript that works on mobile, tablet and desktop.",
+    "Web para restaurantes": "Restaurant websites",
+    "Una web rápida con la carta, el horario y las reservas a mano desde el móvil.": "A fast website with your menu, opening hours and bookings within easy reach on mobile.",
+    "Contratar en Fiverr": "Hire on Fiverr",
+    "Ver demo": "View demo",
+    "Un diseño de Figma convertido en una web en ordenador y móvil": "A Figma design turned into a website on desktop and mobile",
+    "Web de un restaurante en un portátil": "A restaurant website on a laptop",
     "¿Necesitas una web?": "Need a website?",
-    "También hago webs por encargo para pequeños negocios.": "I also build websites for small businesses on request.",
-    "Ver mi servicio en Fiverr": "See my service on Fiverr",
+    "Paso diseños de Figma a código y hago webs para restaurantes.": "I turn Figma designs into code and build websites for restaurants.",
     "Sección de la historia del chef en la portada": "The chef's story section on the homepage",
     "Nuestra historia": "Our story",
     "Portada de Hotaru en el móvil": "Hotaru homepage on mobile",
