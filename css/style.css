@@ -1803,6 +1803,11 @@ html.tema-vt::view-transition-new(root) {
         margin-left: auto;
         margin-right: auto;
     }
+
+    /* El collage no se lee en pequeño: en el móvil se pasa directo a las capturas */
+    .historia-portada {
+        display: none;
+    }
 }
 
 /* --- Cifras --- */
@@ -3091,17 +3096,21 @@ html {
     border-right: 0;
 }
 
+/* En el móvil, los tres datos siguen en una fila */
 @media (max-width: 700px) {
     .hero-stats {
-        flex-direction: column;
-        gap: 0.9rem;
+        flex-wrap: nowrap;
     }
 
     .hero-stats .stat-card {
-        padding-right: 0;
-        margin-right: 0;
-        border-right: 0;
+        flex: 1 1 0;
+        min-width: 0;
+        padding-right: 0.75rem;
+        margin-right: 0.75rem;
     }
+
+    .hero-stats .stat-number { font-size: 0.95rem; }
+    .hero-stats .stat-label { display: block; font-size: 0.78rem; line-height: 1.35; }
 }
 
 /* Zonas táctiles de al menos 44 px */
@@ -3876,4 +3885,89 @@ a.proyecto-visual {
 .servicio-medida .servicio-botones {
     margin-top: 0;
     padding-top: 0;
+}
+
+/* ==========================================================================
+   PORTADA: banda de webs por encargo
+   ========================================================================== */
+
+.banda-encargo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+}
+
+.banda-encargo h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    letter-spacing: -0.02em;
+}
+
+.banda-encargo p {
+    max-width: 58ch;
+    color: var(--text-muted);
+}
+
+.banda-encargo-botones {
+    flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+    .banda-encargo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .banda-encargo-botones .btn-primary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   PORTADA EN EL MÓVIL: más compacta
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    .vistazo-rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    /* Todas a lo ancho menos Formación y Apuntes, que van juntas */
+    .vistazo-tesela {
+        grid-column: 1 / -1;
+        padding: 1.25rem;
+    }
+
+    .vistazo-tesela:nth-child(4),
+    .vistazo-tesela:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .vistazo-medio { font-size: 1.1rem; }
+    .vistazo-tesela .vistazo-numero { font-size: 2.6rem; }
+    .vistazo-tesela .vistazo-pequeno { font-size: 0.85rem; line-height: 1.4; }
+
+    .vistazo { padding-top: 2.5rem; }
+    .historia { padding: 1rem 0 2.5rem; }
+    .historia .paso { margin-bottom: 2.25rem; }
+    .historia .paso-captura-movil { width: 48%; }
+
+    .historia .cifras {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        margin: 2rem 0 1.5rem;
+        padding: 1.25rem 0;
+    }
+
+    .historia .cifra-numero { font-size: 1.7rem; }
+    .historia .cifra-texto { font-size: 0.75rem; line-height: 1.3; }
 }

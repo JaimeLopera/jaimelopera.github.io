@@ -8,9 +8,10 @@ Web personal de Jaime Lopera Velázquez, estudiante de 2º de Desarrollo de Apli
 
 ## Qué incluye
 
-- Seis páginas: inicio, experiencia y formación, proyectos, sobre mí, contacto y política de privacidad, más una página 404 propia.
+- Siete páginas: inicio, experiencia y formación, proyectos, servicios, sobre mí, contacto y política de privacidad, más una página 404 propia.
+- Demos de webs por encargo en `demos/` (negocios inventados).
 - Modo claro y oscuro. Respeta la preferencia del sistema y recuerda la elección del usuario.
-- Versión en español e inglés. El HTML está en español y `js/idiomas.js` traduce los textos con un diccionario.
+- Versión en español e inglés. El HTML está en español y `js/idiomas.js` traduce los textos con un diccionario. Se abre en el idioma del navegador; con `?lang=en` o `?lang=es` se fuerza uno.
 - Formulario de contacto conectado a Formspree, con mensajes de éxito y de error.
 - Diseño responsive con menú móvil.
 - Accesibilidad: contraste AA en claro y oscuro, zonas táctiles de al menos 44 px en móvil, foco visible, etiquetas `aria` y respeto a `prefers-reduced-motion`.
@@ -24,7 +25,7 @@ HTML, CSS y JavaScript sin frameworks ni dependencias. Fuente Plus Jakarta Sans 
 
 ```
 .
-├── index.html, experiencia.html, proyectos.html,
+├── index.html, experiencia.html, proyectos.html, servicios.html,
 │   sobre-mi.html, contacto.html, privacidad.html, 404.html
 ├── css/style.css        # estilos, variables y tema claro/oscuro
 ├── js/

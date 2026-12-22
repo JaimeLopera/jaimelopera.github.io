@@ -68,6 +68,12 @@
     .book-form { padding: 24px; } .book-form .form { grid-template-columns: 1fr; }
   }
 </style>
+<style>
+  /* En pantallas estrechas cada sección mide lo que ocupa: sin huecos vacíos */
+  @media (max-width: 1023px) {
+    main > section.section:not(.hero) { min-height: 0; padding-block: clamp(56px, 12vw, 80px); }
+  }
+</style>
 </head>
 <body>
 <!-- type: place (restaurant, Mediterranean small plates). Concept site: Parravia is a fictional restaurant.

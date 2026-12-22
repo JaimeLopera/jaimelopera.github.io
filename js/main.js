@@ -12,6 +12,15 @@ document.addEventListener("DOMContentLoaded", () => {
             menuToggle.classList.toggle("open", abierto);
             menuToggle.setAttribute("aria-expanded", abierto);
         });
+
+        // Esc cierra el menú y devuelve el foco al botón
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape" || !navLinks.classList.contains("active")) return;
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.focus();
+        });
     }
 
     // 2. Filtro de proyectos (proyectos.html)
@@ -164,9 +173,6 @@ if (contactForm) {
     const textosLuz = reducirMovimiento ? [] : document.querySelectorAll(".texto-luz-relleno");
     const dispositivo = reducirMovimiento ? null : document.querySelector(".dispositivo");
     const timelines = document.querySelectorAll(".timeline");
-    // La cabecera ya no se aleja al hacer scroll: el texto se queda quieto
-    const cabecera = null;
-    const piezasCabecera = cabecera ? cabecera.querySelectorAll("h1, p") : [];
 
     if (textosLuz.length > 0) raiz.classList.add("js-luz");
 
@@ -191,15 +197,6 @@ if (contactForm) {
             texto.style.backgroundSize = (progreso * 100) + "% 100%";
         });
 
-        if (cabecera) {
-            const progreso = limitar(window.scrollY / cabecera.offsetHeight, 0, 1);
-            piezasCabecera.forEach((pieza, i) => {
-                pieza.style.translate = "0 " + (progreso * (i === 0 ? 60 : 36)).toFixed(1) + "px";
-                pieza.style.scale = (1 - progreso * 0.06).toFixed(3);
-                pieza.style.opacity = (1 - progreso * 0.9).toFixed(3);
-            });
-        }
-
         if (dispositivo) {
             const caja = dispositivo.parentElement.parentElement.getBoundingClientRect();
             const progreso = limitar((alto - caja.top) / (alto * 0.7), 0, 1);
@@ -223,7 +220,7 @@ if (contactForm) {
         }
     };
 
-    if (textosLuz.length > 0 || dispositivo || cabecera || lineasTimeline.length > 0) {
+    if (textosLuz.length > 0 || dispositivo || lineasTimeline.length > 0) {
         window.addEventListener("scroll", pedirFrame, { passive: true });
         window.addEventListener("resize", pedirFrame);
         actualizarScroll();

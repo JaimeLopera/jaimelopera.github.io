@@ -12,6 +12,11 @@
 const CLAVE_IDIOMA = "idioma";
 
 const traducciones = {
+    "¿Necesitas una web?": "Need a website?",
+    "Convierto diseños de Figma o hechos con IA en webs de verdad, y hago webs para restaurantes y otros negocios. Desde 80 $, por Fiverr.": "I turn Figma or AI-made designs into real websites, and build sites for restaurants and other businesses. From $80, on Fiverr.",
+    "Ver servicios y demos": "See services and demos",
+    "Fixer:": "Fixer:",
+    "un asistente al que le hablo desde cualquier página: entiende la voz, contesta con mis datos y apunta lo que le pido.": "an assistant I can talk to from any page: it understands speech, answers using my data and logs whatever I ask.",
     "Diseño y programo webs a medida para negocios y proyectos: desde una landing hasta la web completa. Se contrata a través de Fiverr.": "I design and build custom websites for businesses and projects, from a landing page to a full site. Hired through Fiverr.",
     "Para cualquier otro proyecto": "For any other project",
     "¿Necesitas otra web?": "Need a different website?",
@@ -29,14 +34,14 @@ const traducciones = {
     "Pago protegido por Fiverr": "Payment protected by Fiverr",
     "Todo por mensaje": "Everything by message",
     "Tu web, en tu dominio": "Your website, on your domain",
-    "Código a mano, sin plantillas": "Hand-written code, no templates",
+    "Código a medida, sin constructores": "Custom code, no page builders",
     "Para diseñadores y startups": "For designers and startups",
     "Para restaurantes, bares y cafeterías": "For restaurants, bars and cafés",
     "Desde 80 $": "From $80",
-    "Me pasas tu diseño, de Figma o hecho con IA, y te devuelvo una web de verdad: programada a mano, responsive y lista para publicar.": "You send me your design, from Figma or made with AI, and I hand back a real website: hand-coded, responsive and ready to publish.",
+    "Me pasas tu diseño, de Figma o hecho con IA, y te devuelvo una web de verdad: programada a medida, responsive y lista para publicar.": "You send me your design, from Figma or made with AI, and I hand back a real website: custom-coded, responsive and ready to publish.",
     "Fiel a tu diseño, píxel a píxel": "Faithful to your design, pixel by pixel",
     "Adaptada a móvil, tableta y ordenador": "Works on mobile, tablet and desktop",
-    "HTML, CSS y JavaScript a mano, sin constructores": "Hand-written HTML, CSS and JavaScript, no page builders",
+    "HTML, CSS y JavaScript, sin WordPress ni constructores": "HTML, CSS and JavaScript, no WordPress or page builders",
     "Código ordenado, accesible y fácil de mantener": "Clean, accessible code that is easy to maintain",
     "Una web rápida para que tus clientes vean la carta y reserven desde el móvil.": "A fast website so your customers can see the menu and book from their phone.",
     "Carta fácil de leer en el móvil": "Menu that is easy to read on mobile",
@@ -162,7 +167,7 @@ const traducciones = {
     "las entregas, exámenes y citas salen solas en la app Calendario con sus avisos, y una automatización de Atajos manda los pasos sola a lo largo del día.": "deadlines, exams and appointments show up on their own in the Calendar app with reminders, and a Shortcuts automation sends my steps automatically throughout the day.",
     "Frontend:": "Frontend:",
     "Backend:": "Backend:",
-    "Supabase, con login por correo, PostgreSQL con RLS en todas las tablas y ocho Edge Functions en Deno.": "Supabase, with email login, PostgreSQL with RLS on every table and eight Edge Functions on Deno.",
+    "Supabase, con login por correo, PostgreSQL con RLS en todas las tablas y diez Edge Functions en Deno.": "Supabase, with email login, PostgreSQL with RLS on every table and ten Edge Functions on Deno.",
     "un Google Apps Script lee Gmail; la IA resume lo importante y reconoce los correos de pedidos de Fiverr.": "a Google Apps Script reads Gmail; the AI summarises what matters and spots Fiverr order emails.",
     "Calendario:": "Calendar:",
     "Atajos:": "Shortcuts:",
@@ -189,7 +194,7 @@ const traducciones = {
     "Edge Functions": "Edge Functions",
     "comandos en el bot": "bot commands",
     /* ---------- Proyectos (rediseño) ---------- */
-    "Cuatro proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.": "Four projects built from start to finish. For each one I explain what problem it solves and how I built it.",
+    "Tres proyectos hechos de principio a fin. En cada uno cuento qué problema resuelve y cómo lo hice.": "Three projects built from start to finish. For each one I explain what problem it solves and how I built it.",
     "Web de un restaurante": "Restaurant website",
     "Práctica de Diseño de Interfaces Web: la web de Hotaru, un restaurante japonés de lujo inventado. Diseñé el mockup en Figma y después lo maqueté página a página.":
         "A Web Interface Design assignment: the website for Hotaru, a made-up luxury Japanese restaurant. I designed the mockup in Figma and then built it page by page.",
@@ -695,6 +700,27 @@ function aplicarIdioma(idioma) {
     document.documentElement.lang = idioma; // Actualiza el lang del HTML para accesibilidad y SEO
 }
 
+/* ---------- Idioma con el que se abre la página ----------
+   1. El de la dirección (servicios.html?lang=en), para compartir enlaces en inglés.
+   2. El que eligió la persona con el botón.
+   3. El de su navegador: español si lo tiene entre sus idiomas; si no, inglés. */
+
+function idiomaInicial() {
+    const enDireccion = new URLSearchParams(window.location.search).get("lang");
+    if (enDireccion === "es" || enDireccion === "en") {
+        try { localStorage.setItem(CLAVE_IDIOMA, enDireccion); } catch (e) {}
+        return enDireccion;
+    }
+
+    try {
+        const guardado = localStorage.getItem(CLAVE_IDIOMA);
+        if (guardado === "es" || guardado === "en") return guardado;
+    } catch (e) {}
+
+    const idiomas = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "es"];
+    return idiomas.some((i) => /^(es|ca|gl|eu)\b/i.test(i)) ? "es" : "en";
+}
+
 /* ---------- Inicialización y Lógica del Botón Animado ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -702,22 +728,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Si no existe el botón en la página (por algún motivo), solo traducimos
     if (!langToggle) {
-        let guardado = "es";
-        try { guardado = localStorage.getItem(CLAVE_IDIOMA) === "en" ? "en" : "es"; } catch (e) {}
-        aplicarIdioma(guardado);
+        aplicarIdioma(idiomaInicial());
         return;
     }
 
     const labelEs = document.querySelector('.lang-label.es');
     const labelEn = document.querySelector('.lang-label.en');
     
-    // 1. Lee el idioma actual desde localStorage
-    let guardado = "es";
-    try {
-        guardado = localStorage.getItem(CLAVE_IDIOMA) === "en" ? "en" : "es";
-    } catch (error) {
-        guardado = "es";
-    }
+    // 1. Idioma con el que se abre la página
+    const guardado = idiomaInicial();
 
     // 2. Ajusta la animación al cargar la página para que coincida con el idioma guardado
     if (guardado === 'en') {
