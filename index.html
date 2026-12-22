@@ -20,7 +20,7 @@
     <title>Jaime Lopera | Desarrollo web</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 128 128\'%3E%3Crect width=\'128\' height=\'128\' rx=\'24\' fill=\'%2314171f\'/%3E%3Cg fill=\'none\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cg stroke=\'%2393abff\' stroke-width=\'7\'%3E%3Cpath d=\'M32 44 14 64 32 84\'/%3E%3Cpath d=\'M96 44 114 64 96 84\'/%3E%3C/g%3E%3Cg stroke=\'%23fff\' stroke-width=\'9\'%3E%3Cpath d=\'M56 42V72Q56 86 44 86\'/%3E%3Cpath d=\'M72 42V86H84\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
     <link rel="preload" href="resources/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261222d">
+    <link rel="stylesheet" href="css/style.css?v=20261222f">
     <script src="js/theme.js?v=20261210e"></script>
     <script type="application/ld+json">
     {
@@ -120,49 +120,55 @@
                     <p>La primera versión era una web que acabé sin abrir. La rehíce alrededor de un bot de Telegram que me escribe él a mí, y desde entonces sí la uso.</p>
                 </div>
 
-                <div class="historia-contenedor">
-                    <div class="historia-visual" aria-hidden="true">
-                        <div class="dispositivo-pantalla">
-                            <img src="resources/dashboard-telegram.webp?v=5" alt="" class="captura captura-movil activa" data-paso="0" loading="lazy" width="600" height="1298">
-                            <img src="resources/dashboard-inicio.webp?v=7" alt="" class="captura" data-paso="1" loading="lazy" width="1600" height="960">
-                            <img src="resources/dashboard-plan.webp?v=7" alt="" class="captura" data-paso="2" loading="lazy" width="1600" height="960">
+                <div class="cine" id="cine">
+                    <div class="cine-escena">
+                        <div class="cine-aparatos" aria-hidden="true">
+                            <div class="cine-pantalla">
+                                <img src="resources/dashboard-inicio.webp?v=7" alt="" loading="lazy" width="1600" height="960">
+                                <img src="resources/dashboard-plan.webp?v=7" alt="" loading="lazy" width="1600" height="960">
+                            </div>
+                            <div class="cine-telefono">
+                                <img class="solo-movil" src="resources/dashboard-inicio-movil.webp?v=7" alt="" loading="lazy" width="600" height="1298">
+                                <img src="resources/dashboard-telegram.webp?v=5" alt="" loading="lazy" width="600" height="1298">
+                                <img class="solo-movil" src="resources/dashboard-plan-movil.webp" alt="" loading="lazy" width="600" height="1298">
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="historia-pasos">
-                        <article class="paso activo" data-paso="0">
-                            <img src="resources/dashboard-telegram.webp?v=5" alt="Mensaje de la mañana del bot de Telegram" class="paso-captura paso-captura-movil" loading="lazy" width="600" height="1298">
-                            <h3>A las 7:30 me escribe el bot</h3>
-                            <p>Un resumen corto: lo que se acerca, las tareas, el correo importante y el dinero. Le contesto «1,20 de café» o «examen de mates el 20» y lo apunta, con un botón para deshacer.</p>
-                        </article>
-                        <article class="paso" data-paso="1">
-                            <img src="resources/dashboard-inicio.webp?v=7" alt="Página Hoy del dashboard" class="paso-captura" loading="lazy" width="1600" height="960">
-                            <h3>El día, en una pantalla</h3>
-                            <p>Qué toca ahora y cuánto le queda. Al lado, el resto del día, las entregas y cómo van mis proyectos.</p>
-                        </article>
-                        <article class="paso" data-paso="2">
-                            <img src="resources/dashboard-plan.webp?v=7" alt="Página Semana con el plan generado" class="paso-captura" loading="lazy" width="1600" height="960">
-                            <h3>La semana se rehace sola</h3>
-                            <p>Si apunto un examen o digo que hoy no hay clase, el plan se reorganiza alrededor. Lo que ya ha pasado no se toca.</p>
-                        </article>
+                        <div class="cine-textos">
+                            <article class="cine-texto">
+                                <h3>El día, en una pantalla</h3>
+                                <p>Qué toca ahora y cuánto le queda. Al lado, el resto del día, las entregas y cómo van mis proyectos.</p>
+                            </article>
+                            <article class="cine-texto">
+                                <h3>A las 7:30 me escribe el bot</h3>
+                                <p>Un resumen corto: lo que se acerca, las tareas, el correo importante y el dinero. Le contesto «1,20 de café» o «examen de mates el 20» y lo apunta, con un botón para deshacer.</p>
+                            </article>
+                            <article class="cine-texto">
+                                <h3>La semana se rehace sola</h3>
+                                <p>Si apunto un examen o digo que hoy no hay clase, el plan se reorganiza alrededor. Lo que ya ha pasado no se toca.</p>
+                            </article>
+                        </div>
                     </div>
                 </div>
 
                 <a href="proyectos.html#caso-dashboard" class="btn-secondary">Ver cómo está hecho</a>
             </section>
 
-            <section class="section-container" aria-labelledby="hotaru-titulo">
-                <div class="destacado">
-                    <a class="destacado-imagen" href="proyectos.html#caso-restaurante" tabindex="-1" aria-hidden="true">
-                        <img src="resources/restaurante-hotaru.webp" alt="" loading="lazy" width="1440" height="864">
-                    </a>
-                    <div class="destacado-texto">
-                        <h2 id="hotaru-titulo">Hotaru, un restaurante inventado</h2>
+            <section class="ventana" aria-labelledby="hotaru-titulo">
+                <a class="ventana-marco" href="proyectos.html#caso-restaurante" tabindex="-1" aria-hidden="true">
+                    <picture>
+                        <source media="(max-width: 868px)" srcset="resources/restaurante-hotaru-movil.webp" width="1080" height="1938">
+                        <img src="resources/restaurante-hotaru-grande.webp" alt="" loading="lazy" width="2400" height="1440">
+                    </picture>
+                </a>
+                <div class="section-container ventana-texto">
+                    <h2 id="hotaru-titulo">Hotaru, un restaurante inventado</h2>
+                    <div>
                         <p>Práctica de clase. Me inventé un omakase de diez plazas junto a un río en Seki (Japón), diseñé las cuatro páginas en Figma y luego las programé con HTML y CSS, sin JavaScript.</p>
                         <div class="destacado-enlaces">
-                            <a href="proyectos.html#caso-restaurante" class="btn-secondary">Ver el proceso</a>
-                            <a href="https://jaimelopera.github.io/website-restaurant/web/" target="_blank" rel="noopener noreferrer" class="link-arrow">Visitar la web ↗</a>
-                        </div>
+                        <a href="proyectos.html#caso-restaurante" class="btn-secondary">Ver el proceso</a>
+                        <a href="https://jaimelopera.github.io/website-restaurant/web/" target="_blank" rel="noopener noreferrer" class="link-arrow">Visitar la web ↗</a>
+                    </div>
                     </div>
                 </div>
             </section>
@@ -236,7 +242,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261222d"></script>
-    <script src="js/idiomas.js?v=20261222d"></script>
+    <script src="js/main.js?v=20261222f"></script>
+    <script src="js/idiomas.js?v=20261222f"></script>
 </body>
 </html>

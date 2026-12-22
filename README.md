@@ -49,7 +49,7 @@ Y abre http://localhost:8000 en el navegador.
 
 - **Sin frameworks ni dependencias:** todo el código es HTML, CSS y JavaScript propio.
 - **Rendimiento:** imágenes en WebP y fuentes alojadas en local.
-- **Pocas animaciones:** la historia del dashboard al hacer scroll y los casos de estudio con View Transitions. Se quitan con `prefers-reduced-motion`.
+- **Animaciones ligadas al scroll, sin librerías:** en la portada, el dashboard se presenta en una escena fija y la captura de Hotaru se abre a todo el ancho. Solo mueven `transform`, `opacity` y `clip-path`, se deshacen al subir y se quitan con `prefers-reduced-motion`.
 - **Un solo color:** fondo liso y azul para lo que se pulsa, sin degradados ni brillos.
 
 ## Contacto

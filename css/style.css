@@ -1000,118 +1000,235 @@ html.tema-vt::view-transition-new(root) {
     }
 }
 
-/* --- Historia fija (sticky storytelling) --- */
-.historia-contenedor {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: start;
+/* --- El dashboard, presentado al hacer scroll ---
+   Sin JavaScript o con movimiento reducido queda una composición fija:
+   los aparatos arriba y los tres textos debajo. Con .viva, main.js la anima. */
+.cine {
+    margin-bottom: 2.5rem;
 }
 
-.historia-visual {
-    position: sticky;
-    top: calc(50vh - min(19vw, 300px));
+.cine-escena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.75rem, 4vh, 2.75rem);
 }
 
-.dispositivo-pantalla {
+.cine-aparatos {
+    position: relative;
+    width: min(66rem, 100%);
+    perspective: 1600px;
+}
+
+.cine-pantalla,
+.cine-telefono {
+    overflow: hidden;
+    background: #111316;
+    box-shadow: 0 0 0 1px var(--border), 0 30px 70px -30px rgba(10, 14, 30, 0.45);
+}
+
+.cine-pantalla {
     position: relative;
     aspect-ratio: 5 / 3;
-    background: #14171f;
+    border: 10px solid #0b0c0e;
+    border-radius: 18px;
+    transform-origin: 50% 0;
 }
 
-.captura {
+.cine-telefono {
+    position: absolute;
+    right: 3%;
+    bottom: -4%;
+    height: 90%;
+    aspect-ratio: 600 / 1298;
+    border: 7px solid #0b0c0e;
+    border-radius: 34px;
+}
+
+.cine-pantalla img,
+.cine-telefono img {
     position: absolute;
     inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: left top;
-    opacity: 0;
-    transform: scale(1.03);
-    filter: blur(4px);
-    transition: opacity 0.5s var(--ease-out), transform 0.7s var(--ease-out), filter 0.5s var(--ease-out);
 }
 
-.captura.activa {
-    opacity: 1;
-    transform: none;
-    filter: none;
+.cine-pantalla img + img {
+    transform: translateX(100%);
 }
 
-.captura-movil {
-    object-fit: contain;
-    padding: 1.25rem 0;
-}
-
-.historia-pasos {
-    display: flex;
-    flex-direction: column;
-}
-
-.paso {
-    min-height: 62vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    opacity: 0.3;
-    transition: opacity 0.4s ease;
-}
-
-.paso.activo {
-    opacity: 1;
-}
-
-.paso h3 {
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--heading);
-    margin-bottom: 0.75rem;
-}
-
-.paso p {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    max-width: 42ch;
-}
-
-.paso-captura {
+.cine-telefono .solo-movil {
     display: none;
 }
 
-@media (max-width: 868px) {
-    .historia-contenedor {
-        grid-template-columns: 1fr;
-    }
+.cine-textos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
 
-    .historia-visual {
+.cine-texto h3 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+}
+
+.cine-texto p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+.cine.viva {
+    height: 420vh;
+    height: 420svh;
+}
+
+.viva .cine-escena {
+    position: sticky;
+    top: 0;
+    justify-content: center;
+    height: 100vh;
+    height: 100svh;
+    padding-top: 72px;
+}
+
+.viva + .btn-secondary {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+/* La pantalla deja siempre sitio al texto, también en portátiles bajos */
+.viva .cine-aparatos {
+    width: min(66rem, 100%, calc((100svh - 290px) * 5 / 3));
+}
+
+.viva .cine-textos {
+    max-width: 40rem;
+    text-align: center;
+}
+
+.viva .cine-texto {
+    grid-area: 1 / 1 / 2 / 4;
+}
+
+.cine.cerca :is(.cine-pantalla, .cine-telefono, .cine-texto) {
+    will-change: transform, opacity;
+}
+
+@media (max-width: 868px) {
+    .cine-pantalla {
         display: none;
     }
 
-    .paso {
-        min-height: 0;
-        opacity: 1;
-        margin-bottom: 3.5rem;
-    }
-
-    .paso-captura {
-        display: block;
+    .cine-aparatos,
+    .viva .cine-aparatos {
+        display: flex;
+        justify-content: center;
         width: 100%;
-        height: auto;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-md);
-        margin-bottom: 1.25rem;
     }
 
-    .paso-captura-movil {
-        width: 60%;
-        margin-left: auto;
-        margin-right: auto;
+    .cine-telefono {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        height: min(58vh, 560px);
+        height: clamp(230px, 100svh - 320px, 560px);
     }
 
-    /* El collage no se lee en pequeño: en el móvil se pasa directo a las capturas */
+    .cine-telefono .solo-movil {
+        display: block;
+    }
+
+    .cine:not(.viva) .solo-movil {
+        display: none;
+    }
+
+    .cine:not(.viva) .cine-textos {
+        grid-template-columns: 1fr;
+    }
+
+    .viva .cine-escena {
+        gap: 1.5rem;
+        padding-top: 64px;
+    }
+
+    .viva .cine-texto p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+}
+
+/* --- Hotaru: la captura se abre hasta ocupar todo el ancho --- */
+.ventana {
+    padding-top: 3rem;
+}
+
+.ventana-marco {
+    display: block;
+    height: min(60vw, 92vh);
+    height: min(60vw, 92svh);
+    overflow: hidden;
+}
+
+.ventana-marco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+}
+
+.ventana-texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1rem clamp(1.75rem, 5vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.ventana-texto p {
+    margin-bottom: 1.75rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 868px) {
+    .ventana-marco {
+        height: 78vh;
+        height: 78svh;
+    }
+
+    .ventana-texto {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Entrada de la portada: una vez, al cargar --- */
+@media (prefers-reduced-motion: no-preference) {
+    .hero :is(h1, .hero-content > p, .hero-buttons, .hero-avatar) {
+        animation: hero-entrada 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .hero .hero-content > p {
+        animation-delay: 0.08s;
+    }
+
+    .hero .hero-buttons {
+        animation-delay: 0.16s;
+    }
+
+    @keyframes hero-entrada {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+    }
 }
 
 /* --- Caso de estudio a pantalla completa (estilo App Store) --- */
@@ -1317,12 +1434,6 @@ html.caso-vt::view-transition-new(root) {
 
 /* --- Menos movimiento: todo lo de arriba queda quieto --- */
 @media (prefers-reduced-motion: reduce) {
-    .captura {
-        transform: none;
-        filter: none;
-        transition: opacity 0.3s ease;
-    }
-
     .caso[open] {
         transition: opacity 0.2s ease;
     }
@@ -2337,7 +2448,7 @@ a.proyecto-visual {
 }
 
 .section-title h2,
-.destacado-texto h2,
+.ventana-texto h2,
 .banda-encargo h2 {
     font-size: clamp(1.9rem, 3.6vw, 2.9rem);
     line-height: 1.1;
@@ -2382,26 +2493,6 @@ a.proyecto-visual {
     text-underline-offset: 3px;
 }
 
-/* Proyecto destacado: la captura manda */
-.destacado {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: clamp(1.75rem, 5vw, 4.5rem);
-    align-items: center;
-}
-
-.destacado-imagen img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-lg);
-}
-
-.destacado-texto p {
-    margin: 1rem 0 1.75rem;
-    color: var(--text-muted);
-}
-
 .banda-encargo {
     display: flex;
     align-items: center;
@@ -2437,8 +2528,7 @@ a.proyecto-visual {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .fila,
-    .destacado {
+    .fila {
         grid-template-columns: 1fr;
     }
 
@@ -2501,7 +2591,22 @@ a.proyecto-visual {
     aspect-ratio: auto;
 }
 
-.dispositivo-pantalla {
-    overflow: hidden;
-    border-radius: var(--radius-lg);
+/* Tabletas: el menú cabe en una línea */
+.logo,
+.nav-links a {
+    white-space: nowrap;
+}
+
+@media (min-width: 869px) and (max-width: 1100px) {
+    .nav-links {
+        gap: 0.8rem;
+    }
+
+    .nav-links a {
+        font-size: 0.88rem;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
 }

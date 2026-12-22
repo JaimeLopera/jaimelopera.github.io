@@ -94,21 +94,102 @@ if (contactForm) {
     const raiz = document.documentElement;
     const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // 5. Historia fija: el paso que cruza el centro de la pantalla manda
-    const pasos = document.querySelectorAll(".paso");
-    const capturas = document.querySelectorAll(".captura");
+    // 5. Portada: dos escenas que siguen al scroll.
+    //    Todo sale de la posición de la página: si subes, se deshace igual.
+    const cine = document.getElementById("cine");
+    const marco = document.querySelector(".ventana-marco");
 
-    if (pasos.length > 0 && "IntersectionObserver" in window) {
-        const observadorPasos = new IntersectionObserver((entradas) => {
-            entradas.forEach(entrada => {
-                if (!entrada.isIntersecting) return;
-                const numero = entrada.target.dataset.paso;
-                pasos.forEach(paso => paso.classList.toggle("activo", paso === entrada.target));
-                capturas.forEach(captura => captura.classList.toggle("activa", captura.dataset.paso === numero));
+    if (cine && marco && !reducirMovimiento && "IntersectionObserver" in window) {
+        const escena = cine.querySelector(".cine-escena");
+        const pantalla = cine.querySelector(".cine-pantalla");
+        const telefono = cine.querySelector(".cine-telefono");
+        const [hoy, semana] = pantalla.children;
+        const pantallasMovil = [...telefono.children];
+        const textos = [...cine.querySelectorAll(".cine-texto")];
+        const foto = marco.querySelector("img");
+        const esMovil = window.matchMedia("(max-width: 868px)");
+
+        // De 0 a 1 entre dos puntos, con arranque y frenada suaves
+        const tramo = (valor, desde, hasta) => {
+            const x = Math.min(1, Math.max(0, (valor - desde) / (hasta - desde)));
+            return x * x * (3 - 2 * x);
+        };
+
+        // Las pantallas cambian como en el iPhone: la nueva entra por la derecha
+        const pintarCine = () => {
+            const caja = cine.getBoundingClientRect();
+            const alto = escena.offsetHeight;
+            const avance = -caja.top / (caja.height - alto);
+            const abrir = tramo(-caja.top, -alto * 0.85, alto * 0.12);
+            const bot = tramo(avance, 0.26, 0.4);
+            const plan = tramo(avance, 0.64, 0.78);
+
+            if (esMovil.matches) {
+                telefono.style.opacity = "";
+                telefono.style.transform = `translateY(${(1 - abrir) * 60}px) scale(${0.82 + abrir * 0.18})`;
+                pantallasMovil[0].style.transform = `translateX(${bot * -30}%)`;
+                pantallasMovil[1].style.transform = `translateX(${(1 - bot) * 100 - plan * 30}%)`;
+                pantallasMovil[2].style.transform = `translateX(${(1 - plan) * 100}%)`;
+            } else {
+                const fuera = bot - plan;
+                pantallasMovil[1].style.transform = "";
+                pantalla.style.transform = `translateX(${fuera * -7}%) rotateX(${(1 - abrir) * 26}deg) scale(${0.8 + abrir * 0.2 - fuera * 0.05})`;
+                hoy.style.transform = `translateX(${plan * -30}%)`;
+                semana.style.transform = `translateX(${(1 - plan) * 100}%)`;
+                telefono.style.opacity = tramo(fuera, 0, 0.5);
+                telefono.style.transform = `translateY(${(1 - fuera) * 45}%)`;
+            }
+
+            const visibles = [
+                tramo(abrir, 0.6, 1) * (1 - tramo(avance, 0.24, 0.31)),
+                tramo(avance, 0.35, 0.42) * (1 - tramo(avance, 0.62, 0.69)),
+                tramo(avance, 0.73, 0.8)
+            ];
+            textos.forEach((texto, i) => {
+                texto.style.opacity = visibles[i];
+                texto.style.transform = `translateY(${(1 - visibles[i]) * 14}px)`;
             });
-        }, { rootMargin: "-50% 0px -50% 0px" });
+        };
 
-        pasos.forEach(paso => observadorPasos.observe(paso));
+        const pintarVentana = () => {
+            const arriba = marco.getBoundingClientRect().top;
+            const abierta = tramo(arriba, window.innerHeight * 0.92, window.innerHeight * 0.14);
+            const cerrada = 1 - abierta;
+            marco.style.clipPath = `inset(${cerrada * 7}% ${cerrada * (esMovil.matches ? 10 : 20)}% round ${cerrada * 28}px)`;
+            foto.style.transform = `scale(${1 + cerrada * 0.14})`;
+        };
+
+        cine.classList.add("viva");
+
+        // Solo se calcula la escena que está cerca de la pantalla
+        const escenas = new Map([[cine, pintarCine], [marco, pintarVentana]]);
+        const cercanas = new Set();
+        let pendiente = false;
+
+        const pintar = () => {
+            pendiente = false;
+            cercanas.forEach(elemento => escenas.get(elemento)());
+        };
+        const pedirPintado = () => {
+            if (pendiente) return;
+            pendiente = true;
+            requestAnimationFrame(pintar);
+        };
+
+        const vigia = new IntersectionObserver((entradas) => {
+            entradas.forEach(({ target, isIntersecting }) => {
+                target.classList.toggle("cerca", isIntersecting);
+                cercanas[isIntersecting ? "add" : "delete"](target);
+            });
+            pedirPintado();
+        }, { rootMargin: "30% 0px" });
+
+        escenas.forEach((pintarEscena, elemento) => {
+            pintarEscena();
+            vigia.observe(elemento);
+        });
+        window.addEventListener("scroll", pedirPintado, { passive: true });
+        window.addEventListener("resize", pedirPintado);
     }
 
     // 6. Caso de estudio: la miniatura se convierte en la portada (App Store)
