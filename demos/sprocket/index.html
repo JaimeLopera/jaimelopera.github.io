@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ffd21f">
+    <meta name="description" content="Sprocket Lane, a bicycle repair workshop: fixed prices, pick your jobs and book a slot. Concept website.">
+    <title>Sprocket Lane, bicycle repairs</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd21f'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23131313' stroke-width='9' stroke-dasharray='7.85 3.93'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23131313' stroke-width='6'/%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#jobs">Skip to prices</a>
+
+    <header class="bar">
+        <div class="wrap bar-row">
+            <a class="brand" href="#top">Sprocket Lane</a>
+            <nav class="menu" aria-label="Main">
+                <a href="#jobs">Prices</a>
+                <a href="#used">Used bikes</a>
+                <a href="#visit">Find us</a>
+            </nav>
+            <a class="btn btn-dark" href="#book">Book a repair</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Bike repairs with the price on the wall</h1>
+                <p>Tick what your bike needs, see the total and book a slot. Drop it off before 11:00 and most jobs are ready the next day.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-dark" href="#jobs">See prices</a>
+                    <a class="plain" href="#visit">Opening hours</a>
+                </div>
+            </div>
+            <img src="img/workshop.webp" alt="The workshop bench under a wall of tools" width="1600" height="1200" fetchpriority="high">
+        </section>
+
+        <section class="wrap jobs" id="jobs" aria-labelledby="jobs-title">
+            <div class="jobs-head">
+                <h2 id="jobs-title">Pick your jobs</h2>
+                <p>Labour included. Parts are extra and we ask before fitting any.</p>
+            </div>
+
+            <form class="jobs-form" id="form" novalidate>
+                <fieldset class="list">
+                    <legend class="sr">Repair jobs</legend>
+                    <label class="job"><input type="checkbox" name="job" value="Puncture repair" data-price="9" data-min="15"><span class="job-name">Puncture repair</span><span class="job-note">While you wait</span><span class="job-price">€9</span></label>
+                    <label class="job"><input type="checkbox" name="job" value="Brake adjustment, both wheels" data-price="18" data-min="30" checked><span class="job-name">Brake adjustment</span><span class="job-note">Both wheels, rim or disc</span><span class="job-price">€18</span></label>
+                    <label class="job"><input type="checkbox" name="job" value="Gear tuning" data-price="20" data-min="30"><span class="job-name">Gear tuning</span><span class="job-note">Indexing and cable tension</span><span class="job-price">€20</span></label>
+                    <label class="job"><input type="checkbox" name="job" value="Chain replacement" data-price="14" data-min="20" checked><span class="job-name">Chain replacement</span><span class="job-note">Chain not included</span><span class="job-price">€14</span></label>
+                    <label class="job"><input type="checkbox" name="job" value="Wheel truing" data-price="22" data-min="40"><span class="job-name">Wheel truing</span><span class="job-note">Per wheel, to 0.5 mm</span><span class="job-price">€22</span></label>
+                    <label class="job"><input type="checkbox" name="job" value="Hydraulic brake bleed" data-price="28" data-min="45"><span class="job-name">Hydraulic brake bleed</span><span class="job-note">Per brake, fluid included</span><span class="job-price">€28</span></label>
+                    <label class="job"><input type="checkbox" name="job" value="Full service" data-price="75" data-min="150"><span class="job-name">Full service</span><span class="job-note">Clean, brakes, gears, bearings and a test ride</span><span class="job-price">€75</span></label>
+                </fieldset>
+
+                <div class="ticket" id="book">
+                    <h3>Your ticket</h3>
+                    <ul class="ticket-list" id="ticket-list"></ul>
+                    <div class="ticket-total" aria-live="polite">
+                        <span>Labour</span>
+                        <strong id="total">€0</strong>
+                    </div>
+                    <p class="ticket-time" id="time"></p>
+
+                    <div class="field">
+                        <label for="name">Your name</label>
+                        <input id="name" name="name" autocomplete="name" required>
+                        <p class="error" id="name-error" hidden>Write your name so we know whose bike it is.</p>
+                    </div>
+                    <div class="field">
+                        <label for="day">Drop-off day</label>
+                        <select id="day" name="day"></select>
+                    </div>
+                    <button class="btn btn-dark btn-wide" type="submit">Book this repair</button>
+                    <p class="sent" id="sent" role="status" hidden></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="bench" aria-labelledby="bench-title">
+            <div class="wrap bench-grid">
+                <img class="tall" src="img/truing.webp" alt="A wheel being trued against a dial gauge" loading="lazy" width="900" height="1200">
+                <div class="bench-text">
+                    <div>
+                        <h2 id="bench-title">You see what was done</h2>
+                        <p>Every bike leaves with its ticket: what we checked, what we changed and what can wait until next time. Old parts go in a bag, so you can look at them or bin them yourself.</p>
+                    </div>
+                    <div class="pair">
+                        <img src="img/torque.webp" alt="Tightening a stem with a torque wrench" loading="lazy" width="1000" height="750">
+                        <img src="img/brakes.webp" alt="Adjusting a rim brake with a screwdriver" loading="lazy" width="1000" height="750">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap used" id="used" aria-labelledby="used-title">
+            <img src="img/bikes.webp" alt="Used bikes stored on a rack in the shop" loading="lazy" width="1300" height="894">
+            <div class="used-text">
+                <h2 id="used-title">Used bikes, serviced here</h2>
+                <p>We buy, strip and rebuild city and trail bikes. Each one gets a full service before it goes on the rack, and a free check after your first month.</p>
+                <dl class="facts">
+                    <div><dt>City bikes</dt><dd>from €140</dd></div>
+                    <div><dt>Trail bikes</dt><dd>from €260</dd></div>
+                    <div><dt>Kids' bikes</dt><dd>from €60</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="visit" id="visit" aria-labelledby="visit-title">
+            <div class="wrap visit-grid">
+                <h2 id="visit-title">Sprocket Lane, Canal Quarter</h2>
+                <dl class="hours">
+                    <div><dt>Monday to Friday</dt><dd>9:00 to 19:00</dd></div>
+                    <div><dt>Saturday</dt><dd>10:00 to 14:00</dd></div>
+                    <div><dt>Sunday</dt><dd>Closed</dd></div>
+                </dl>
+                <p>Ring the bell at the green gate and wheel your bike straight in. There is a pump outside, free, day and night.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wrap foot">
+        <p>Concept website by <a href="https://jaimelopera.github.io/servicios.html?lang=en">Jaime Lopera</a>. Sprocket Lane is a fictional workshop; its name, address and prices are made up.</p>
+        <p><a href="https://unsplash.com/license">Photographs via Unsplash</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

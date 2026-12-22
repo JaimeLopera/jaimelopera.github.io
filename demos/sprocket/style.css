@@ -1,0 +1,521 @@
+@font-face {
+    font-family: "Archivo";
+    src: url("fonts/archivo-latin-standard-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+:root {
+    --ink: #131313;
+    --soft: #55554f;
+    --line: #d4d4cd;
+    --paper: #ffffff;
+    --yellow: #ffd21f;
+    --edge: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    font-stretch: 112%;
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.wrap {
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: var(--edge);
+}
+
+.sr,
+.skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.skip:focus {
+    position: fixed;
+    z-index: 10;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--paper);
+}
+
+/* Cabecera */
+.bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--yellow);
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    min-height: 68px;
+}
+
+
+.brand,
+.btn {
+    white-space: nowrap;
+}
+
+.brand {
+    margin-right: auto;
+    font-size: 1.3rem;
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 1.35rem;
+    border: 0;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-dark {
+    color: #fff;
+    background: var(--ink);
+}
+
+.btn-dark:hover {
+    background: #3a3a36;
+}
+
+.btn-wide {
+    width: 100%;
+}
+
+/* Portada: texto sobre amarillo a la izquierda, foto a sangre a la derecha */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    min-height: min(720px, calc(100svh - 68px));
+    background: var(--yellow);
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(2.5rem, 6vw, 5rem) var(--edge) clamp(2.5rem, 5vw, 4.5rem);
+    padding-left: max(var(--edge), calc((100vw - 1360px) / 2 + var(--edge)));
+}
+
+.hero h1 {
+    font-size: clamp(2.7rem, 5.6vw, 5.2rem);
+    font-weight: 800;
+    line-height: 0.98;
+}
+
+.hero p {
+    max-width: 40ch;
+    margin: 1.5rem 0 2rem;
+    font-size: 1.2rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+}
+
+.plain {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+}
+
+.hero > img {
+    height: 100%;
+}
+
+/* Trabajos y ticket */
+.jobs {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.jobs-head {
+    max-width: 40rem;
+    margin-bottom: 2.25rem;
+}
+
+.jobs-head p {
+    margin-top: 0.75rem;
+    color: var(--soft);
+}
+
+.jobs-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+}
+
+.list {
+    border: 0;
+    border-top: 2px solid var(--ink);
+}
+
+.job {
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    align-items: center;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.job input {
+    grid-row: 1 / span 2;
+    width: 1.6rem;
+    height: 1.6rem;
+    accent-color: var(--ink);
+}
+
+.job-name {
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.job-note {
+    grid-column: 2;
+    color: var(--soft);
+}
+
+.job-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.job:hover .job-name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.ticket {
+    position: sticky;
+    top: 92px;
+    padding: 1.75rem;
+    background: #f3f3ee;
+}
+
+.ticket h3 {
+    font-size: 1.5rem;
+}
+
+.ticket-list {
+    margin-top: 1rem;
+    list-style: none;
+}
+
+.ticket-list li,
+.ticket-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.ticket-total {
+    align-items: baseline;
+    margin-top: 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 2px dashed var(--ink);
+}
+
+.ticket-total strong {
+    font-size: 2.4rem;
+    font-stretch: 112%;
+    line-height: 1;
+}
+
+.ticket-time {
+    color: var(--soft);
+}
+
+.field {
+    margin: 1.1rem 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 0.85rem;
+    border: 1px solid #8a8a82;
+    border-radius: 0;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+}
+
+.field input[aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+.error {
+    margin-top: 0.35rem;
+    color: #b3261e;
+}
+
+.sent {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    background: var(--yellow);
+}
+
+/* En el banco */
+.bench {
+    color: #fff;
+    background: var(--ink);
+}
+
+.bench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.tall {
+    height: 100%;
+    max-height: 760px;
+}
+
+.bench-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+}
+
+.bench-text p {
+    max-width: 52ch;
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    color: #d6d6cf;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Bicis usadas */
+.used {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.used-text p {
+    max-width: 46ch;
+    margin: 1.25rem 0 1.75rem;
+    color: var(--soft);
+}
+
+.facts div,
+.hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.facts dd,
+.hours dd {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Dónde estamos */
+.visit {
+    background: var(--yellow);
+}
+
+.visit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.visit h2 {
+    grid-row: span 2;
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+}
+
+.hours div {
+    border-color: rgba(19, 19, 19, 0.35);
+}
+
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.75rem;
+    font-size: 0.9rem;
+    color: var(--soft);
+}
+
+.foot p {
+    max-width: 70ch;
+}
+
+@media (max-width: 860px) {
+    .menu {
+        display: none;
+    }
+
+    .bar-row {
+        gap: 1rem;
+    }
+
+    .bar .btn {
+        padding-inline: 1rem;
+    }
+
+    .hero,
+    .jobs-form,
+    .bench-grid,
+    .used,
+    .visit-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero {
+        min-height: 0;
+    }
+
+    .hero > img {
+        order: -1;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero-text {
+        padding-block: 2rem 2.75rem;
+    }
+
+    .ticket {
+        position: static;
+        margin-inline: calc(var(--edge) * -1);
+        padding-inline: var(--edge);
+    }
+
+    .tall {
+        max-height: 460px;
+    }
+
+    .visit h2 {
+        grid-row: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

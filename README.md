@@ -29,7 +29,7 @@ HTML, CSS y JavaScript sin frameworks ni dependencias. Fuente Plus Jakarta Sans 
 │   sobre-mi.html, contacto.html, privacidad.html, 404.html
 ├── css/style.css        # estilos, variables y tema claro/oscuro
 ├── js/
-│   ├── main.js          # menú, formulario, animaciones de scroll
+│   ├── main.js          # menú, formulario y casos de estudio
 │   ├── theme.js         # tema claro/oscuro
 │   └── idiomas.js       # traducciones ES / EN
 └── resources/           # imágenes, fuentes y CV
@@ -49,7 +49,8 @@ Y abre http://localhost:8000 en el navegador.
 
 - **Sin frameworks ni dependencias:** todo el código es HTML, CSS y JavaScript propio.
 - **Rendimiento:** imágenes en WebP y fuentes alojadas en local.
-- **Animaciones con criterio:** aparición al hacer scroll, historia fija del dashboard y caso de estudio con View Transitions. La inclinación 3D se reserva a las tarjetas de proyectos y los botones magnéticos a las llamadas a la acción. Todo se reduce con `prefers-reduced-motion`.
+- **Pocas animaciones:** la historia del dashboard al hacer scroll y los casos de estudio con View Transitions. Se quitan con `prefers-reduced-motion`.
+- **Un solo color:** fondo liso y azul para lo que se pulsa, sin degradados ni brillos.
 
 ## Contacto
 
