@@ -32,6 +32,7 @@
     --heading: #14171f;
     --text: #2a2f3a;
     --text-muted: #5a6272;
+    --frase-apagada: #c9cdd5;
     --border: #dfe2e8;
     --nav-bg: rgba(255, 255, 255, 0.92);
     --radius-lg: 12px;
@@ -58,6 +59,7 @@
     --heading: #f5f6f8;
     --text: #dcdfe5;
     --text-muted: #9aa1ae;
+    --frase-apagada: #3a3e47;
     --border: #2c2f36;
     --nav-bg: rgba(18, 19, 22, 0.92);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -184,7 +186,6 @@ h2, h3 {
     font-weight: 700;
     color: var(--heading);
     margin-bottom: 0.8rem;
-    animation: fadeUp 0.5s var(--ease-out) backwards;
     letter-spacing: -0.03em;
 }
 
@@ -193,7 +194,6 @@ h2, h3 {
     color: var(--text-muted);
     max-width: 650px;
     margin: 0 auto;
-    animation: fadeUp 0.5s var(--ease-out) 0.08s backwards;
 }
 
 .section-title {
@@ -1022,6 +1022,8 @@ html.tema-vt::view-transition-new(root) {
 
 .cine-pantalla,
 .cine-telefono {
+    /* La proporción se aplica al hueco de dentro: así el marco no recorta la captura */
+    box-sizing: content-box;
     overflow: hidden;
     background: #111316;
     box-shadow: 0 0 0 1px var(--border), 0 30px 70px -30px rgba(10, 14, 30, 0.45);
@@ -1039,7 +1041,7 @@ html.tema-vt::view-transition-new(root) {
     position: absolute;
     right: 3%;
     bottom: -4%;
-    height: 90%;
+    height: 88%;
     aspect-ratio: 600 / 1298;
     border: 7px solid #0b0c0e;
     border-radius: 34px;
@@ -1085,8 +1087,8 @@ html.tema-vt::view-transition-new(root) {
 }
 
 .cine.viva {
-    height: 420vh;
-    height: 420svh;
+    height: 260vh;
+    height: 260svh;
 }
 
 .viva .cine-escena {
@@ -1165,62 +1167,87 @@ html.tema-vt::view-transition-new(root) {
     }
 }
 
-/* --- Hotaru: la captura se abre hasta ocupar todo el ancho --- */
-.ventana {
-    padding-top: 3rem;
+/* --- Piezas que se mueven con el scroll (js/main.js) --- */
+.en-marcha {
+    transition: none !important;
+    will-change: transform, opacity;
 }
 
-.ventana-marco {
-    display: block;
-    height: min(60vw, 92vh);
-    height: min(60vw, 92svh);
-    overflow: hidden;
+@media print {
+    .en-marcha {
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
 
-.ventana-marco img {
+/* Frase grande que se va encendiendo al bajar */
+.frase {
+    max-width: 24ch;
+    font-size: clamp(2rem, 5vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: var(--heading);
+}
+
+.frase.encendiendo {
+    color: transparent;
+    background-image: linear-gradient(var(--heading) var(--luz, 0%), var(--frase-apagada) calc(var(--luz, 0%) + 22%));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Proyecto destacado: captura a un lado, texto al otro */
+.destacado {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.destacado-imagen img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
+    height: auto;
+    border-radius: var(--radius-lg);
 }
 
-.ventana-texto {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 1rem clamp(1.75rem, 5vw, 4.5rem);
-    padding-top: clamp(2rem, 4vw, 3.5rem);
-}
-
-.ventana-texto p {
-    margin-bottom: 1.75rem;
-    font-size: 1.1rem;
+.destacado-texto p {
+    margin: 1rem 0 1.75rem;
     color: var(--text-muted);
 }
 
-@media (max-width: 868px) {
-    .ventana-marco {
-        height: 78vh;
-        height: 78svh;
-    }
-
-    .ventana-texto {
+@media (max-width: 800px) {
+    .destacado {
         grid-template-columns: 1fr;
     }
 }
 
-/* --- Entrada de la portada: una vez, al cargar --- */
+/* --- Entrada de cada página: una vez, al cargar --- */
 @media (prefers-reduced-motion: no-preference) {
-    .hero :is(h1, .hero-content > p, .hero-buttons, .hero-avatar) {
+    .hero :is(h1, .hero-content > p, .hero-buttons, .hero-avatar),
+    .page-header :is(h1, p, ul),
+    .proyectos-cabecera > *,
+    .contact-grid > *,
+    .entra {
         animation: hero-entrada 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
 
-    .hero .hero-content > p {
+    .hero .hero-content > p,
+    .page-header p,
+    .proyectos-indice {
         animation-delay: 0.08s;
     }
 
-    .hero .hero-buttons {
+    .hero .hero-buttons,
+    .page-header ul,
+    .contact-info,
+    .entra {
         animation-delay: 0.16s;
+    }
+
+    .contact-form-wrapper {
+        animation-delay: 0.24s;
     }
 
     @keyframes hero-entrada {
@@ -1509,7 +1536,7 @@ html.caso-vt::view-transition-new(root) {
     border-radius: inherit;
     background: #93abff;
     transform-origin: left;
-    transition: transform 1s var(--ease-drawer) 0.3s;
+    transform: scaleX(var(--llena, 1));
 }
 
 .notas-cuenta {
@@ -2448,7 +2475,7 @@ a.proyecto-visual {
 }
 
 .section-title h2,
-.ventana-texto h2,
+.destacado-texto h2,
 .banda-encargo h2 {
     font-size: clamp(1.9rem, 3.6vw, 2.9rem);
     line-height: 1.1;
