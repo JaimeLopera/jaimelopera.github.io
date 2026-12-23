@@ -2079,47 +2079,6 @@ a.proyecto-visual {
     }
 }
 
-/* --- Servicios (portada) --- */
-.servicios-rejilla {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-}
-
-.tesela.servicio {
-    flex: 1 1 22rem;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    overflow: hidden;
-}
-
-.servicio-imagen {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.servicio-cuerpo {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
-}
-
-.servicio-cuerpo h3 {
-    margin: 0;
-}
-
-.servicio-botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: auto;
-    padding-top: 0.5rem;
-}
-
 /* --- Página de servicios --- */
 
 .servicios-garantias {
@@ -2139,31 +2098,41 @@ a.proyecto-visual {
     color: var(--text);
 }
 
-.servicios-garantias svg,
-.servicio-incluye svg {
+.servicios-garantias svg {
     flex-shrink: 0;
     color: var(--primary-text);
 }
 
-.servicio-marco {
-    overflow: hidden;
+/* Qué hago: tres tarjetas solo con texto. Las capturas van en las demos */
+.servicios-rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
 }
 
-.servicio-imagen {
-    transition: transform 0.8s var(--ease-out);
-}
-
-.servicio-cabecera {
+.tesela.servicio {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.tesela.servicio h3,
+.tesela.servicio p {
+    margin: 0;
 }
 
 .servicio-etiqueta {
-    font-size: 0.95rem;
     color: var(--text-muted);
+}
+
+.servicio-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
 }
 
 .servicio-precio {
@@ -2171,30 +2140,43 @@ a.proyecto-visual {
     color: var(--heading);
 }
 
-.servicio-incluye {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin: 0.25rem 0 0;
-    padding: 1rem 0 0;
-    border-top: 1px solid var(--border);
+.servicio-pie .link-arrow {
+    padding-block: 0.6rem;
 }
 
-.servicio-incluye li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-}
-
-.servicio-incluye svg {
-    margin-top: 0.2rem;
-}
-
+/* Demos: las dos primeras en grande y las otras tres debajo */
 .demos-rejilla {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.5rem;
+}
+
+.tesela.demo-tesela {
+    grid-column: span 2;
+}
+
+.tesela.demo-grande {
+    grid-column: span 3;
+}
+
+@media (max-width: 900px) {
+    .tesela.demo-tesela {
+        grid-column: span 3;
+    }
+
+    .tesela.demo-grande {
+        grid-column: 1 / -1;
+    }
+
+    .tesela.demo-tesela:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .tesela.demo-tesela {
+        grid-column: 1 / -1;
+    }
 }
 
 .tesela.demo-tesela {
@@ -2241,8 +2223,7 @@ a.proyecto-visual {
         transform: translateY(-4px);
         }
 
-    .tesela.demo-tesela:hover .demo-marco img,
-    .tesela.servicio:hover .servicio-imagen {
+    .tesela.demo-tesela:hover .demo-marco img {
         transform: scale(1.04);
     }
 
@@ -2299,37 +2280,10 @@ a.proyecto-visual {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .servicio-imagen,
     .demo-marco img,
     .faq-item summary::after {
         transition: none;
     }
-}
-
-.tesela.servicio-medida {
-    flex: 1 1 100%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-}
-
-.servicio-medida-texto {
-    flex: 1 1 32rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-.servicio-medida-texto h3,
-.servicio-medida-texto p {
-    margin: 0;
-}
-
-.servicio-medida .servicio-botones {
-    margin-top: 0;
-    padding-top: 0;
 }
 
 /* Cómo se contrata: cuatro columnas de texto, sin círculos ni línea */

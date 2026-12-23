@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Pudlow, a dog grooming salon: prices by size, visit times and online booking. Concept website.">
+    <title>Pudlow, dog grooming</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231263e6'/%3E%3Cpath d='M22 52V14h12a12 12 0 0 1 0 24H22' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-size="medium">
+    <a class="skip" href="#prices">Skip to prices</a>
+
+    <header class="bar">
+        <a class="brand" href="#top">Pudlow</a>
+        <nav class="menu" aria-label="Main">
+            <a href="#prices">Prices</a>
+            <a href="#visit">Your visit</a>
+            <a href="#find">Opening hours</a>
+        </nav>
+        <a class="btn" href="#book">Book a visit</a>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Dog grooming, priced by size</h1>
+                <p>Pick the dog closest to yours. You get the price and the time before you book.</p>
+            </div>
+
+            <fieldset class="sizes">
+                <legend class="sr">Size of your dog</legend>
+                <label class="size size-small">
+                    <input type="radio" name="size" value="small">
+                    <img src="img/small.webp" alt="Small cream dog on a green background" width="1300" height="1950">
+                    <span class="size-label"><strong>Small</strong><span>Up to 10 kg</span></span>
+                </label>
+                <label class="size size-medium">
+                    <input type="radio" name="size" value="medium" checked>
+                    <img src="img/medium.webp" alt="Brown and white dog on a pink background" width="1900" height="1267" fetchpriority="high">
+                    <span class="size-label"><strong>Medium</strong><span>10 to 25 kg</span></span>
+                </label>
+                <label class="size size-large">
+                    <input type="radio" name="size" value="large">
+                    <img src="img/large.webp" alt="Golden retriever on a blue background" width="1300" height="1879">
+                    <span class="size-label"><strong>Large</strong><span>Over 25 kg</span></span>
+                </label>
+            </fieldset>
+        </section>
+
+        <section class="wrap prices" id="prices" aria-labelledby="prices-title">
+            <h2 id="prices-title">Prices for <span id="size-name">medium</span> dogs</h2>
+            <p class="prices-note">Choose a price to book it. A tangled coat can take longer; we call you before charging more.</p>
+
+            <div class="table-frame">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Service</th>
+                            <th scope="col" data-col="small"><button type="button" data-size-pick="small">Small</button></th>
+                            <th scope="col" data-col="medium"><button type="button" data-size-pick="medium">Medium</button></th>
+                            <th scope="col" data-col="large"><button type="button" data-size-pick="large">Large</button></th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="book" id="book" aria-labelledby="book-title">
+            <form class="wrap book-grid" id="form" novalidate>
+                <div class="book-pick" aria-live="polite">
+                    <h2 id="book-title">Book a visit</h2>
+                    <p class="book-line" id="line"></p>
+                    <p class="book-total"><strong id="total"></strong><span id="time"></span></p>
+                </div>
+                <div class="book-fields">
+                    <div class="field">
+                        <label for="dog">Your dog's name</label>
+                        <input id="dog" type="text" autocomplete="off">
+                        <p class="error" id="dog-error" hidden>Write your dog's name so we know who is coming.</p>
+                    </div>
+                    <div class="field">
+                        <label for="day">Day</label>
+                        <select id="day"></select>
+                    </div>
+                    <div class="field">
+                        <label for="hour">Drop-off time</label>
+                        <select id="hour"></select>
+                    </div>
+                    <button class="btn" type="submit">Book this visit</button>
+                    <p class="sent" id="sent" role="status" hidden></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="wrap visit" id="visit" aria-labelledby="visit-title">
+            <h2 id="visit-title">What happens on the day</h2>
+            <ol class="steps">
+                <li>
+                    <img src="img/bath.webp" alt="Small terrier standing with its paws on the edge of a bath" loading="lazy" width="1100" height="1467">
+                    <h3>Warm bath</h3>
+                    <p>Two washes with a mild shampoo. Tell us about allergies and we use yours instead.</p>
+                </li>
+                <li>
+                    <img src="img/towel.webp" alt="Brown dog wrapped in a pink towel while someone combs it" loading="lazy" width="1400" height="933">
+                    <h3>Towel and brush</h3>
+                    <p>We dry by hand first. If the dryer scares your dog, we leave it off.</p>
+                </li>
+                <li>
+                    <img src="img/trim.webp" alt="White poodle having its ears trimmed with scissors" loading="lazy" width="1400" height="933">
+                    <h3>Trim</h3>
+                    <p>Scissors around the face and paws. You choose the length when you drop off.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="find" id="find" aria-labelledby="find-title">
+            <img src="img/dry.webp" alt="Brown retriever in a walk-in shower next to a grey towel" loading="lazy" width="1100" height="1375">
+            <div class="find-text">
+                <h2 id="find-title">Pudlow, Mill Lane</h2>
+                <dl class="hours">
+                    <div><dt>Tuesday to Friday</dt><dd>9:00 to 18:00</dd></div>
+                    <div><dt>Saturday</dt><dd>9:00 to 14:00</dd></div>
+                    <div><dt>Sunday and Monday</dt><dd>Closed</dd></div>
+                </dl>
+                <p>One dog per groomer, from the bath to the pick-up. We send you a message fifteen minutes before pick-up.</p>
+                <a class="btn" href="#prices">See prices</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wrap foot">
+        <p>Concept website by <a href="https://jaimelopera.github.io/servicios.html?lang=en">Jaime Lopera</a>. Pudlow is a fictional salon; its name, address and prices are made up.</p>
+        <p><a href="https://unsplash.com/license">Photographs via Unsplash</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
